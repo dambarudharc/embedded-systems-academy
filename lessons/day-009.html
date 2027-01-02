@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Day 9 Embedded C lesson: Operators">
+<title>Day 9 - Operators in Embedded C</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+.lesson-content {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 20px;
+    line-height: 1.7;
+}
+.lesson-content h2 { margin-top: 30px; }
+.lesson-content pre {
+    overflow-x: auto;
+    padding: 15px;
+    border-radius: 8px;
+    background: #172033;
+    color: #e5e7eb;
+}
+.lesson-content table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.lesson-content th,
+.lesson-content td {
+    padding: 10px;
+    border: 1px solid #888;
+    text-align: left;
+}
+.lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+}
+.lesson-nav a {
+    padding: 10px 15px;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+<main class="lesson-content">
+
+<header>
+<h1>Day 9: Operators in Embedded C</h1>
+<p><strong>Course:</strong> 102-Day Embedded Systems Academy</p>
+<p><strong>Level:</strong> Beginner</p>
+<p><strong>Topic:</strong> Arithmetic, relational, logical and assignment operators</p>
+</header>
+
+<hr>
+
+<h2>1. Learning Objectives</h2>
+<ul>
+<li>Understand operators in C programming.</li>
+<li>Learn arithmetic operators.</li>
+<li>Understand relational and logical operators.</li>
+<li>Learn assignment and increment operators.</li>
+<li>Apply operators in electrical engineering calculations.</li>
+<li>Use operators in embedded control applications.</li>
+</ul>
+
+<h2>2. What are Operators?</h2>
+<p>
+Operators are symbols used to perform operations on variables and values.
+For example, addition, subtraction, multiplication and comparison.
+</p>
+
+<pre><code>int a = 10;
+int b = 5;
+int result = a + b;</code></pre>
+
+<p>Here, + is the addition operator.</p>
+
+<h2>3. Arithmetic Operators</h2>
+<table>
+<tr><th>Operator</th><th>Operation</th><th>Example</th><th>Result</th></tr>
+<tr><td>+</td><td>Addition</td><td>10 + 5</td><td>15</td></tr>
+<tr><td>-</td><td>Subtraction</td><td>10 - 5</td><td>5</td></tr>
+<tr><td>*</td><td>Multiplication</td><td>10 * 5</td><td>50</td></tr>
+<tr><td>/</td><td>Division</td><td>10 / 5</td><td>2</td></tr>
+<tr><td>%</td><td>Remainder</td><td>10 % 3</td><td>1</td></tr>
+</table>
+
+<h2>4. Practical 1: Arithmetic Operations</h2>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a = 20;
+    int b = 10;
+
+    printf("Addition = %d\n", a + b);
+    printf("Subtraction = %d\n", a - b);
+    printf("Multiplication = %d\n", a * b);
+    printf("Division = %d\n", a / b);
+    printf("Remainder = %d\n", a % 3);
+
+    return 0;
+}</code></pre>
+
+<p>Expected output:</p>
+<pre><code>Addition = 30
+Subtraction = 10
+Multiplication = 200
+Division = 2
+Remainder = 2</code></pre>
+
+<h2>5. Relational Operators</h2>
+<p>
+Relational operators compare two values. The result is either true (1)
+or false (0) in C.
+</p>
+
+<table>
+<tr><th>Operator</th><th>Meaning</th></tr>
+<tr><td>==</td><td>Equal to</td></tr>
+<tr><td>!=</td><td>Not equal to</td></tr>
+<tr><td>&gt;</td><td>Greater than</td></tr>
+<tr><td>&lt;</td><td>Less than</td></tr>
+<tr><td>&gt;=</td><td>Greater than or equal to</td></tr>
+<tr><td>&lt;=</td><td>Less than or equal to</td></tr>
+</table>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int voltage = 230;
+
+    printf("%d\n", voltage &gt; 200);
+    printf("%d\n", voltage == 230);
+    printf("%d\n", voltage &lt; 100);
+
+    return 0;
+}</code></pre>
+
+<h2>6. Logical Operators</h2>
+<table>
+<tr><th>Operator</th><th>Meaning</th></tr>
+<tr><td>&amp;&amp;</td><td>Logical AND</td></tr>
+<tr><td>||</td><td>Logical OR</td></tr>
+<tr><td>!</td><td>Logical NOT</td></tr>
+</table>
+
+<p>Example:</p>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int voltage = 230;
+    int current = 5;
+
+    if (voltage &gt; 200 &amp;&amp; current &gt; 0)
+    {
+        printf("Electrical supply condition is valid\n");
+    }
+
+    return 0;
+}</code></pre>
+
+<h2>7. Assignment Operators</h2>
+<table>
+<tr><th>Operator</th><th>Example</th><th>Equivalent</th></tr>
+<tr><td>=</td><td>a = 10</td><td>Assign 10</td></tr>
+<tr><td>+=</td><td>a += 5</td><td>a = a + 5</td></tr>
+<tr><td>-=</td><td>a -= 5</td><td>a = a - 5</td></tr>
+<tr><td>*=</td><td>a *= 5</td><td>a = a * 5</td></tr>
+<tr><td>/=</td><td>a /= 5</td><td>a = a / 5</td></tr>
+</table>
+
+<h2>8. Increment and Decrement Operators</h2>
+<pre><code>int counter = 5;
+
+counter++;
+printf("%d\n", counter);
+
+counter--;
+printf("%d\n", counter);</code></pre>
+
+<p>
+Increment increases the value by one. Decrement decreases it by one.
+</p>
+
+<h2>9. Practical 2: Electrical Power Calculation</h2>
+<p>Electrical power in a DC circuit is calculated using:</p>
+<p><strong>P = V × I</strong></p>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    float voltage = 24.0f;
+    float current = 5.0f;
+    float power;
+
+    power = voltage * current;
+
+    printf("Voltage = %.2f V\n", voltage);
+    printf("Current = %.2f A\n", current);
+    printf("Power = %.2f W\n", power);
+
+    return 0;
+}</code></pre>
+
+<h2>10. Practical 3: Sensor Threshold Comparison</h2>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int temperature = 45;
+    int limit = 40;
+
+    if (temperature &gt; limit)
+    {
+        printf("High temperature detected\n");
+    }
+    else
+    {
+        printf("Temperature normal\n");
+    }
+
+    return 0;
+}</code></pre>
+
+<h2>11. Operator Precedence</h2>
+<p>
+Operator precedence determines the order in which operators are evaluated.
+Parentheses can be used to make calculations clear.
+</p>
+
+<pre><code>int result;
+
+result = 10 + 5 * 2;
+
+printf("%d\n", result);</code></pre>
+
+<p>Output: 20</p>
+<p>Multiplication is performed before addition.</p>
+
+<h2>12. Assignment</h2>
+<ol>
+<li>Define an operator in C.</li>
+<li>Explain all five arithmetic operators.</li>
+<li>Differentiate between == and =.</li>
+<li>Explain logical AND and logical OR.</li>
+<li>Write a program to calculate electrical power.</li>
+<li>Write a program to compare two sensor readings.</li>
+<li>Explain increment and decrement operators.</li>
+</ol>
+
+<h2>13. Assessment Questions</h2>
+<ol>
+<li>Which operator performs multiplication?</li>
+<li>Which operator checks equality?</li>
+<li>What is the result of 10 % 3?</li>
+<li>Which operator represents logical AND?</li>
+<li>What does counter++ do?</li>
+</ol>
+
+<h2>14. Lesson Summary</h2>
+<p>
+Operators perform calculations, comparisons and logical operations.
+They are essential in embedded programming for sensor processing,
+control decisions, timing calculations and hardware applications.
+</p>
+
+<nav class="lesson-nav">
+<a href="day-008.html">Previous Lesson</a>
+<a href="../index.html">Home</a>
+<a href="day-010.html">Next Lesson</a>
+</nav>
+
+</main>
+</body>
+</html>
