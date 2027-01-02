@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 14 - Looping | Embedded Systems Academy</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .lesson-content {
+      max-width: 950px;
+      margin: 25px auto;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    .lesson-content h2 { margin-top: 28px; }
+    .lesson-content pre {
+      overflow-x: auto;
+      padding: 16px;
+      border-radius: 8px;
+      background: #17202a;
+      color: #f5f5f5;
+    }
+    .lesson-content code { font-family: monospace; }
+    .lesson-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    .lesson-content th, .lesson-content td {
+      border: 1px solid #999;
+      padding: 9px;
+      text-align: left;
+    }
+    .lesson-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+    .lesson-nav a {
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      background: #1769aa;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<main class="lesson-content">
+
+  <h1>Day 14: Looping</h1>
+  <p><strong>Module:</strong> Embedded C and Microcontroller Programming</p>
+  <p><strong>Level:</strong> Beginner</p>
+  <p><strong>Practical Platform:</strong> Arduino Uno R3 / Embedded C</p>
+
+  <h2>1. Learning Objectives</h2>
+  <ul>
+    <li>Understand the purpose of loops in C programming.</li>
+    <li>Explain for, while and do-while loops.</li>
+    <li>Understand loop initialization, condition and update.</li>
+    <li>Use loops to perform repeated embedded tasks.</li>
+    <li>Implement LED blinking using loops.</li>
+    <li>Identify infinite loops and common loop errors.</li>
+  </ul>
+
+  <h2>2. Introduction to Looping</h2>
+  <p>
+    A loop is a programming structure that executes a block of
+    statements repeatedly while a specified condition is satisfied.
+  </p>
+  <p>
+    In embedded systems, loops are used to continuously monitor
+    sensors, process data, control outputs and execute application
+    logic.
+  </p>
+
+  <h2>3. Why Are Loops Important in Embedded Systems?</h2>
+  <p>Consider an industrial temperature monitoring system.</p>
+  <ol>
+    <li>Read the temperature sensor.</li>
+    <li>Compare the temperature with a setpoint.</li>
+    <li>Control the cooling fan.</li>
+    <li>Repeat the process continuously.</li>
+  </ol>
+  <p>
+    A loop allows the controller to repeat these operations without
+    writing the same statements many times.
+  </p>
+
+  <h2>4. Types of Loops in C</h2>
+  <table>
+    <tr>
+      <th>Loop</th>
+      <th>Condition Check</th>
+      <th>Typical Use</th>
+    </tr>
+    <tr>
+      <td>for</td>
+      <td>Before each iteration</td>
+      <td>Known number of repetitions</td>
+    </tr>
+    <tr>
+      <td>while</td>
+      <td>Before each iteration</td>
+      <td>Repeat while a condition is true</td>
+    </tr>
+    <tr>
+      <td>do-while</td>
+      <td>After each iteration</td>
+      <td>Execute at least once</td>
+    </tr>
+  </table>
+
+  <h2>5. for Loop</h2>
+  <p>
+    A for loop is commonly used when the number of repetitions is
+    known or controlled by a counter.
+  </p>
+
+  <p><strong>Syntax:</strong></p>
+  <pre><code>for (initialization; condition; update)
+{
+    // Statements
+}</code></pre>
+
+  <h3>Example: Print Numbers from 1 to 5</h3>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int i;
+
+    for (i = 1; i &lt;= 5; i++)
+    {
+        printf("%d\n", i);
+    }
+
+    return 0;
+}</code></pre>
+
+  <p><strong>Expected output:</strong></p>
+  <pre><code>1
+2
+3
+4
+5</code></pre>
+
+  <h3>How the for Loop Works</h3>
+  <ol>
+    <li>Initialization: <code>i = 1</code> executes once.</li>
+    <li>Condition: <code>i &lt;= 5</code> is checked.</li>
+    <li>Body: The current value of i is printed.</li>
+    <li>Update: <code>i++</code> increases i by one.</li>
+    <li>The condition is checked again.</li>
+    <li>The loop stops when the condition becomes false.</li>
+  </ol>
+
+  <h2>6. while Loop</h2>
+  <p>
+    A while loop repeats a block of code as long as its condition
+    remains true.
+  </p>
+
+  <p><strong>Syntax:</strong></p>
+  <pre><code>while (condition)
+{
+    // Statements
+}</code></pre>
+
+  <h3>Example: Print Numbers from 1 to 5</h3>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int count = 1;
+
+    while (count &lt;= 5)
+    {
+        printf("%d\n", count);
+        count++;
+    }
+
+    return 0;
+}</code></pre>
+
+  <p><strong>Expected output:</strong></p>
+  <pre><code>1
+2
+3
+4
+5</code></pre>
+
+  <p>
+    The variable count must be updated. If it never changes,
+    the condition may remain true forever.
+  </p>
+
+  <h2>7. do-while Loop</h2>
+  <p>
+    A do-while loop executes its body first and checks the condition
+    afterwards. Therefore, its body executes at least once.
+  </p>
+
+  <p><strong>Syntax:</strong></p>
+  <pre><code>do
+{
+    // Statements
+}
+while (condition);</code></pre>
+
+  <h3>Example</h3>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int count = 1;
+
+    do
+    {
+        printf("%d\n", count);
+        count++;
+    }
+    while (count &lt;= 5);
+
+    return 0;
+}</code></pre>
+
+  <p><strong>Expected output:</strong></p>
+  <pre><code>1
+2
+3
+4
+5</code></pre>
+
+  <h2>8. Difference Between while and do-while</h2>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int a = 10;
+    int b = 10;
+
+    while (a &lt; 5)
+    {
+        printf("While executed\n");
+    }
+
+    do
+    {
+        printf("Do-while executed\n");
+    }
+    while (b &lt; 5);
+
+    return 0;
+}</code></pre>
+
+  <p><strong>Expected output:</strong></p>
+  <pre><code>Do-while executed</code></pre>
+
+  <p>
+    The while condition is false before the first iteration, so
+    its body does not execute. The do-while body executes once
+    before its condition is checked.
+  </p>
+
+  <h2>9. Infinite Loops</h2>
+  <p>
+    An infinite loop is a loop that does not terminate normally.
+    Embedded applications commonly use a continuous main loop
+    because the controller must keep operating.
+  </p>
+
+  <pre><code>while (1)
+{
+    // Repeated embedded application tasks
+}</code></pre>
+
+  <p>
+    In a bare-metal embedded application, this structure is often
+    used as the main control loop after initialization.
+  </p>
+
+  <h2>10. Arduino loop() Function</h2>
+  <p>
+    Arduino provides two important framework functions:
+  </p>
+  <ul>
+    <li><code>setup()</code> executes once after startup or reset.</li>
+    <li><code>loop()</code> executes repeatedly while the board is running.</li>
+  </ul>
+
+  <pre><code>void setup()
+{
+    pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop()
+{
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(500);
+
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(500);
+}</code></pre>
+
+  <p>
+    The Arduino framework repeatedly calls loop(). This is the
+    framework's application cycle and is not the same as writing
+    a conventional C while loop directly.
+  </p>
+
+  <h2>11. Practical: LED Blinking with a for Loop</h2>
+  <p>
+    This sketch blinks the onboard LED five times. After the five
+    repetitions, it waits for one second before starting again.
+  </p>
+
+  <pre><code>void setup()
+{
+    pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop()
+{
+    for (int i = 0; i &lt; 5; i++)
+    {
+        digitalWrite(LED_BUILTIN, HIGH);
+        delay(500);
+
+        digitalWrite(LED_BUILTIN, LOW);
+        delay(500);
+    }
+
+    delay(1000);
+}</code></pre>
+
+  <h3>Program Explanation</h3>
+  <ul>
+    <li><code>int i = 0</code> initializes the loop counter.</li>
+    <li><code>i &lt; 5</code> allows five iterations.</li>
+    <li><code>i++</code> increases the counter after each iteration.</li>
+    <li>The LED turns ON and OFF during each iteration.</li>
+    <li>After five iterations, the program waits one second.</li>
+  </ul>
+
+  <h2>12. Loop Control Statements</h2>
+
+  <h3>break Statement</h3>
+  <p>
+    The break statement immediately terminates the nearest enclosing
+    loop.
+  </p>
+
+  <pre><code>for (int i = 1; i &lt;= 10; i++)
+{
+    if (i == 5)
+    {
+        break;
+    }
+
+    printf("%d\n", i);
+}</code></pre>
+
+  <p><strong>Output:</strong></p>
+  <pre><code>1
+2
+3
+4</code></pre>
+
+  <h3>continue Statement</h3>
+  <p>
+    The continue statement skips the remaining statements in the
+    current iteration and proceeds to the next iteration.
+  </p>
+
+  <pre><code>for (int i = 1; i &lt;= 5; i++)
+{
+    if (i == 3)
+    {
+        continue;
+    }
+
+    printf("%d\n", i);
+}</code></pre>
+
+  <p><strong>Output:</strong></p>
+  <pre><code>1
+2
+4
+5</code></pre>
+
+  <h2>13. Nested Loops</h2>
+  <p>
+    A nested loop is a loop placed inside another loop. Nested loops
+    are useful for scanning matrices, keypad rows and columns, and
+    processing multidimensional data.
+  </p>
+
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int row;
+    int column;
+
+    for (row = 1; row &lt;= 3; row++)
+    {
+        for (column = 1; column &lt;= 2; column++)
+        {
+            printf("Row %d, Column %d\n", row, column);
+        }
+    }
+
+    return 0;
+}</code></pre>
+
+  <h2>14. Loop Timing in Embedded Systems</h2>
+  <p>
+    A loop that includes delay functions may control how frequently
+    an operation is repeated. However, software delays can block
+    other tasks and are not always suitable for time-critical
+    applications.
+  </p>
+  <p>
+    For accurate periodic operations, microcontroller hardware
+    timers and non-blocking timing techniques are often preferred.
+  </p>
+
+  <h3>Non-blocking Timing Concept</h3>
+  <pre><code>unsigned long previousTime = 0;
+const unsigned long interval = 1000;
+
+void setup()
+{
+    pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop()
+{
+    unsigned long currentTime = millis();
+
+    if (currentTime - previousTime &gt;= interval)
+    {
+        previousTime = currentTime;
+
+        digitalWrite(
+            LED_BUILTIN,
+            !digitalRead(LED_BUILTIN)
+        );
+    }
+}</code></pre>
+
+  <p>
+    The millis() function returns the number of milliseconds since
+    the Arduino board started running the current program. This
+    example toggles the LED approximately once per second without
+    using delay().
+  </p>
+
+  <h2>15. Common Loop Errors</h2>
+  <table>
+    <tr>
+      <th>Error</th>
+      <th>Cause</th>
+      <th>Solution</th>
+    </tr>
+    <tr>
+      <td>Infinite loop unexpectedly</td>
+      <td>Condition never becomes false</td>
+      <td>Check counter updates and conditions.</td>
+    </tr>
+    <tr>
+      <td>Loop never executes</td>
+      <td>Initial condition is false</td>
+      <td>Check initialization and condition.</td>
+    </tr>
+    <tr>
+      <td>One extra iteration</td>
+      <td>Incorrect comparison operator</td>
+      <td>Check &lt;, &lt;=, &gt; and &gt;=.</td>
+    </tr>
+    <tr>
+      <td>Unexpected counter value</td>
+      <td>Incorrect increment or decrement</td>
+      <td>Verify the update expression.</td>
+    </tr>
+    <tr>
+      <td>Slow system response</td>
+      <td>Long blocking delay</td>
+      <td>Consider non-blocking timing or timers.</td>
+    </tr>
+  </table>
+
+  <h2>16. Engineering Applications</h2>
+  <ul>
+    <li>Continuous sensor monitoring.</li>
+    <li>Motor control and status monitoring.</li>
+    <li>Keypad scanning.</li>
+    <li>Communication data processing.</li>
+    <li>Periodic LED and alarm control.</li>
+    <li>Industrial automation sequences.</li>
+    <li>Repeated measurement and data logging.</li>
+  </ul>
+
+  <h2>17. Practical Assignments</h2>
+  <ol>
+    <li>Write a for loop to print numbers from 1 to 20.</li>
+    <li>Write a while loop to calculate the sum of numbers from 1 to 10.</li>
+    <li>Write a do-while loop that prints numbers from 5 to 1.</li>
+    <li>Modify the LED program to blink ten times.</li>
+    <li>Use break to stop a loop when the counter reaches 7.</li>
+    <li>Use continue to skip even numbers between 1 and 10.</li>
+    <li>Write an Arduino program that toggles the onboard LED using millis().</li>
+  </ol>
+
+  <h2>18. Assessment Questions</h2>
+  <ol>
+    <li>What is a loop in C?</li>
+    <li>Name the three main loop structures.</li>
+    <li>What is the difference between for and while loops?</li>
+    <li>Why does a do-while loop execute at least once?</li>
+    <li>What is an infinite loop?</li>
+    <li>What is the function of break?</li>
+    <li>What is the function of continue?</li>
+    <li>What is a nested loop?</li>
+    <li>Why can delay() affect system responsiveness?</li>
+    <li>What is the purpose of millis() in Arduino programming?</li>
+  </ol>
+
+  <h2>19. Day 14 Summary</h2>
+  <ul>
+    <li>Loops execute statements repeatedly.</li>
+    <li>for loops are useful for counter-controlled repetition.</li>
+    <li>while loops check their condition before execution.</li>
+    <li>do-while loops execute their body at least once.</li>
+    <li>break terminates a loop.</li>
+    <li>continue skips the current iteration's remaining statements.</li>
+    <li>Embedded applications often use continuous main loops.</li>
+    <li>Non-blocking timing can improve application responsiveness.</li>
+  </ul>
+
+  <div class="lesson-nav">
+    <a href="day-013.html">← Previous: Day 13</a>
+    <a href="../index.html">Course Home</a>
+    <a href="day-015.html">Next: Day 15 →</a>
+  </div>
+
+</main>
+</body>
+</html>
