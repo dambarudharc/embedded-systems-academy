@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Day 8 Embedded C lesson: Pointers and stdint.h">
+<title>Day 8 - Pointers and stdint.h</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+.lesson-content {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 20px;
+    line-height: 1.7;
+}
+.lesson-content h2 {
+    margin-top: 30px;
+}
+.lesson-content pre {
+    overflow-x: auto;
+    padding: 15px;
+    border-radius: 8px;
+    background: #172033;
+    color: #e5e7eb;
+}
+.lesson-content code {
+    font-family: monospace;
+}
+.lesson-content table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.lesson-content th,
+.lesson-content td {
+    padding: 10px;
+    border: 1px solid #888;
+    text-align: left;
+}
+.lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+.lesson-nav a {
+    padding: 10px 15px;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+<main class="lesson-content">
+
+<header>
+<h1>Day 8: Pointers and stdint.h in Embedded C</h1>
+<p><strong>Course:</strong> 102-Day Embedded Systems Academy</p>
+<p><strong>Level:</strong> Beginner</p>
+<p><strong>Topic:</strong> Memory addresses, pointers and fixed-width integers</p>
+</header>
+
+<hr>
+
+<h2>1. Learning Objectives</h2>
+<ul>
+<li>Understand computer memory addresses.</li>
+<li>Understand pointer declaration and initialization.</li>
+<li>Understand address-of and dereference operators.</li>
+<li>Modify variables through pointers.</li>
+<li>Understand fixed-width integer types.</li>
+<li>Apply pointers and uint types in embedded programming.</li>
+</ul>
+
+<h2>2. What is a Pointer?</h2>
+<p>
+A pointer is a variable that stores the memory address of another variable.
+In embedded systems, pointers are important for memory access,
+peripheral registers and data handling.
+</p>
+
+<pre><code>int voltage = 230;
+int *ptr = &voltage;</code></pre>
+
+<p>
+The variable voltage stores 230. The pointer ptr stores the address
+of voltage. The expression *ptr accesses the value at that address.
+</p>
+
+<h2>3. Pointer Operators</h2>
+<table>
+<tr><th>Operator</th><th>Meaning</th></tr>
+<tr><td>&</td><td>Address-of operator</td></tr>
+<tr><td>*</td><td>Dereference operator</td></tr>
+</table>
+
+<h2>4. Practical 1: Basic Pointer Program</h2>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int voltage = 230;
+    int *ptr = &voltage;
+
+    printf("Voltage = %d\n", voltage);
+    printf("Address = %p\n", (void *)ptr);
+    printf("Pointer value = %d\n", *ptr);
+
+    return 0;
+}</code></pre>
+
+<p>The displayed address depends on the memory layout of the program.</p>
+
+<h2>5. Practical 2: Modify a Variable Through a Pointer</h2>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int current = 5;
+    int *ptr = &current;
+
+    printf("Before = %d\n", current);
+
+    *ptr = 10;
+
+    printf("After = %d\n", current);
+
+    return 0;
+}</code></pre>
+
+<p>Output:</p>
+<pre><code>Before = 5
+After = 10</code></pre>
+
+<h2>6. Introduction to stdint.h</h2>
+<p>
+stdint.h provides fixed-width integer types such as uint8_t,
+uint16_t and uint32_t. These are useful when a specific integer
+width is required by a hardware interface or communication protocol.
+</p>
+
+<table>
+<tr><th>Type</th><th>Width</th><th>Range</th></tr>
+<tr><td>uint8_t</td><td>8 bits</td><td>0 to 255</td></tr>
+<tr><td>uint16_t</td><td>16 bits</td><td>0 to 65535</td></tr>
+<tr><td>uint32_t</td><td>32 bits</td><td>0 to 4294967295</td></tr>
+</table>
+
+<h2>7. Practical 3: ADC Measurement</h2>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+
+int main(void)
+{
+    uint16_t adc_value = 2048;
+
+    float voltage = adc_value * (3.3f / 4095.0f);
+
+    printf("ADC Value = %u\n", (unsigned)adc_value);
+    printf("Voltage = %.3f V\n", voltage);
+
+    return 0;
+}</code></pre>
+
+<p>
+This example assumes an ideal 12-bit ADC with a 3.3 V reference.
+Real ADC measurements require hardware-specific calibration.
+</p>
+
+<h2>8. Practical 4: Pointer with uint16_t</h2>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+
+int main(void)
+{
+    uint16_t adc_value = 2048;
+    uint16_t *ptr = &adc_value;
+
+    printf("ADC = %u\n", (unsigned)*ptr);
+
+    *ptr = 3000;
+
+    printf("Updated ADC = %u\n", (unsigned)adc_value);
+
+    return 0;
+}</code></pre>
+
+<h2>9. Embedded Systems Applications</h2>
+<ul>
+<li>Reading and writing hardware registers.</li>
+<li>Passing sensor data to functions.</li>
+<li>Handling arrays and buffers.</li>
+<li>Working with communication protocols.</li>
+<li>Accessing memory-mapped peripherals.</li>
+</ul>
+
+<h2>10. Important Safety and Programming Notes</h2>
+<ul>
+<li>Never dereference an uninitialized pointer.</li>
+<li>Never access memory outside a valid object.</li>
+<li>Use the correct pointer type.</li>
+<li>Use volatile for appropriate hardware register access,
+not as a replacement for pointer safety.</li>
+<li>Use fixed-width integer types when exact widths are required.</li>
+</ul>
+
+<h2>11. Assignment</h2>
+<ol>
+<li>Define a pointer in C.</li>
+<li>Explain the difference between &amp; and *.</li>
+<li>Write a program to modify a variable through a pointer.</li>
+<li>Explain uint8_t, uint16_t and uint32_t.</li>
+<li>Write a program to calculate ADC voltage using uint16_t.</li>
+<li>Explain two applications of pointers in microcontrollers.</li>
+</ol>
+
+<h2>12. Assessment Questions</h2>
+<ol>
+<li>What does a pointer store?</li>
+<li>Which operator obtains a variable address?</li>
+<li>Which operator accesses the value through a pointer?</li>
+<li>What is the width of uint16_t?</li>
+<li>Why are fixed-width integers useful in embedded systems?</li>
+</ol>
+
+<h2>13. Lesson Summary</h2>
+<p>
+Pointers provide access to memory through addresses.
+The stdint.h header provides integer types with specified widths.
+Both concepts are fundamental to microcontroller programming,
+register access and embedded communication.
+</p>
+
+<nav class="lesson-nav">
+<a href="day-007.html">Previous Lesson</a>
+<a href="../index.html">Home</a>
+<a href="day-009.html">Next Lesson</a>
+</nav>
+
+</main>
+</body>
+</html>
