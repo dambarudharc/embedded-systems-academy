@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 12 - Blinking LED | Embedded Systems Academy</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .lesson-content {
+      max-width: 950px;
+      margin: 25px auto;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    .lesson-content h2 { margin-top: 28px; }
+    .lesson-content pre {
+      overflow-x: auto;
+      padding: 16px;
+      border-radius: 8px;
+      background: #17202a;
+      color: #f5f5f5;
+    }
+    .lesson-content code { font-family: monospace; }
+    .lesson-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    .lesson-content th, .lesson-content td {
+      border: 1px solid #999;
+      padding: 9px;
+      text-align: left;
+    }
+    .lesson-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+    .lesson-nav a {
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      background: #1769aa;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<main class="lesson-content">
+
+  <h1>Day 12: Blinking LED</h1>
+  <p><strong>Module:</strong> Embedded C and Microcontroller Programming</p>
+  <p><strong>Level:</strong> Beginner</p>
+  <p><strong>Practical Platform:</strong> Arduino Uno R3</p>
+
+  <h2>1. Learning Objectives</h2>
+  <p>After completing this lesson, you will be able to:</p>
+  <ul>
+    <li>Explain LED operation and polarity.</li>
+    <li>Understand why a current-limiting resistor is required.</li>
+    <li>Explain how a microcontroller GPIO pin controls an LED.</li>
+    <li>Configure a GPIO pin as an output.</li>
+    <li>Write and test an LED blinking program.</li>
+    <li>Identify common LED interfacing problems.</li>
+  </ul>
+
+  <h2>2. What Is an LED?</h2>
+  <p>
+    LED stands for Light Emitting Diode. It is a semiconductor device
+    that emits light when current flows through it in the forward
+    direction.
+  </p>
+  <p>
+    Unlike a normal resistor, an LED has polarity. It must be connected
+    with the correct anode and cathode orientation.
+  </p>
+
+  <table>
+    <tr>
+      <th>Terminal</th>
+      <th>Identification</th>
+      <th>Connection</th>
+    </tr>
+    <tr>
+      <td>Anode</td>
+      <td>Usually the longer lead</td>
+      <td>Positive side through a resistor</td>
+    </tr>
+    <tr>
+      <td>Cathode</td>
+      <td>Usually the shorter lead and flat edge</td>
+      <td>Ground in this circuit</td>
+    </tr>
+  </table>
+
+  <h2>3. Why Is a Resistor Required?</h2>
+  <p>
+    An LED cannot safely limit its own current. Connecting it directly
+    to a voltage supply can cause excessive current and damage the LED
+    or the microcontroller output pin.
+  </p>
+  <p>
+    A series resistor limits the current to a safe value.
+  </p>
+
+  <h3>Resistor Calculation</h3>
+  <p>Use Ohm's law:</p>
+  <p><strong>R = (V<sub>S</sub> - V<sub>F</sub>) / I</strong></p>
+
+  <p>Example for a red LED:</p>
+  <ul>
+    <li>Supply voltage: 5 V</li>
+    <li>LED forward voltage: 2 V (approximate)</li>
+    <li>Target current: 10 mA = 0.01 A</li>
+  </ul>
+
+  <p>
+    R = (5 - 2) / 0.01 = 300 Ω
+  </p>
+  <p>
+    A standard 330 Ω resistor is a suitable practical choice for
+    this example.
+  </p>
+
+  <h2>4. What Is GPIO?</h2>
+  <p>
+    GPIO means General Purpose Input/Output. A microcontroller GPIO
+    pin can be configured to read an external signal or produce an
+    output signal.
+  </p>
+
+  <table>
+    <tr>
+      <th>GPIO Mode</th>
+      <th>Function</th>
+    </tr>
+    <tr>
+      <td>INPUT</td>
+      <td>Reads an external digital signal.</td>
+    </tr>
+    <tr>
+      <td>OUTPUT</td>
+      <td>Controls an external device using a digital output.</td>
+    </tr>
+  </table>
+
+  <p>
+    For LED blinking, the selected GPIO pin is configured as OUTPUT.
+    The program repeatedly changes its output between HIGH and LOW.
+  </p>
+
+  <h2>5. Arduino Uno R3 Hardware Requirements</h2>
+  <ul>
+    <li>Arduino Uno R3 board</li>
+    <li>One LED</li>
+    <li>One 220 Ω to 330 Ω resistor</li>
+    <li>Breadboard</li>
+    <li>Jumper wires</li>
+    <li>USB data cable</li>
+    <li>Android phone with a compatible Arduino programming application</li>
+  </ul>
+
+  <h2>6. LED Wiring</h2>
+  <p>
+    First, use the onboard LED on Arduino Uno R3, normally connected
+    to digital pin 13. This avoids external wiring.
+  </p>
+
+  <p>For an external LED, connect the circuit as follows:</p>
+  <pre>
+Arduino Uno R3
+
+Digital Pin 8
+     |
+     |
+  330 Ohm
+  Resistor
+     |
+     |
+  LED Anode (+)
+     |
+    LED
+     |
+  LED Cathode (-)
+     |
+     |
+    GND
+  </pre>
+
+  <p><strong>Important safety points:</strong></p>
+  <ul>
+    <li>Never connect the LED directly between a GPIO pin and GND without a current-limiting resistor.</li>
+    <li>Check LED polarity before powering the circuit.</li>
+    <li>Use a resistor suitable for the LED current and GPIO limits.</li>
+    <li>Do not exceed the board's GPIO voltage or current ratings.</li>
+  </ul>
+
+  <h2>7. Arduino LED Blinking Program</h2>
+  <p>
+    The following program controls the onboard LED using
+    <code>LED_BUILTIN</code>.
+  </p>
+
+  <pre><code>void setup()
+{
+    pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop()
+{
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(1000);
+
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(1000);
+}</code></pre>
+
+  <h2>8. Program Explanation</h2>
+
+  <h3>pinMode()</h3>
+  <pre><code>pinMode(LED_BUILTIN, OUTPUT);</code></pre>
+  <p>
+    Configures the built-in LED pin as a digital output.
+  </p>
+
+  <h3>digitalWrite()</h3>
+  <pre><code>digitalWrite(LED_BUILTIN, HIGH);</code></pre>
+  <p>
+    Sets the output to a HIGH logic level. On the usual Arduino Uno
+    onboard LED circuit, this turns the LED on.
+  </p>
+
+  <pre><code>digitalWrite(LED_BUILTIN, LOW);</code></pre>
+  <p>
+    Sets the output to a LOW logic level and turns the onboard LED off.
+  </p>
+
+  <h3>delay()</h3>
+  <pre><code>delay(1000);</code></pre>
+  <p>
+    Pauses the program for approximately 1000 milliseconds, or one
+    second.
+  </p>
+
+  <h3>setup() and loop()</h3>
+  <ul>
+    <li><code>setup()</code> runs once after the board starts or resets.</li>
+    <li><code>loop()</code> repeats continuously after setup finishes.</li>
+  </ul>
+
+  <p>
+    Arduino sketches use the Arduino framework, which is based on C++.
+    This example is therefore Arduino C++, not strictly an ISO C
+    program.
+  </p>
+
+  <h2>9. Program Execution Sequence</h2>
+  <pre>
+        START
+          |
+          v
+    setup() executes
+          |
+          v
+    Configure LED pin
+       as OUTPUT
+          |
+          v
+      loop() starts
+          |
+          v
+       LED ON
+          |
+          v
+      Wait 1 second
+          |
+          v
+       LED OFF
+          |
+          v
+      Wait 1 second
+          |
+          +----------+
+          |          |
+          +-- Repeat-+
+  </pre>
+
+  <h2>10. Understanding Blink Timing</h2>
+  <p>
+    In this program, the LED remains ON for one second and OFF for
+    one second.
+  </p>
+
+  <table>
+    <tr>
+      <th>Parameter</th>
+      <th>Value</th>
+    </tr>
+    <tr>
+      <td>ON time</td>
+      <td>1000 ms</td>
+    </tr>
+    <tr>
+      <td>OFF time</td>
+      <td>1000 ms</td>
+    </tr>
+    <tr>
+      <td>Total period</td>
+      <td>2000 ms</td>
+    </tr>
+    <tr>
+      <td>Frequency</td>
+      <td>0.5 Hz</td>
+    </tr>
+    <tr>
+      <td>Duty cycle</td>
+      <td>50%</td>
+    </tr>
+  </table>
+
+  <p>
+    Frequency is calculated as:
+  </p>
+  <p><strong>f = 1 / T = 1 / 2 = 0.5 Hz</strong></p>
+  <p>
+    Duty cycle is the percentage of one period for which the output
+    remains HIGH:
+  </p>
+  <p><strong>Duty cycle = (ON time / Total period) × 100 = 50%</strong></p>
+
+  <h2>11. Changing the Blink Speed</h2>
+  <p>
+    Try changing the delay values to control the blinking speed.
+  </p>
+
+  <pre><code>void setup()
+{
+    pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop()
+{
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(250);
+
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(250);
+}</code></pre>
+
+  <p>
+    The LED now stays ON for 250 ms and OFF for 250 ms. Its blinking
+    frequency is approximately 2 Hz.
+  </p>
+
+  <h2>12. Embedded C GPIO Concept</h2>
+  <p>
+    In a real microcontroller, GPIO control is performed through
+    hardware registers or a vendor-provided hardware abstraction
+    library.
+  </p>
+
+  <p>
+    The following is a conceptual example. Register names and
+    addresses are illustrative only and are not valid for every
+    microcontroller.
+  </p>
+
+  <pre><code>// Conceptual pseudocode only
+// Replace with the actual MCU reference manual definitions.
+
+GPIO_DIRECTION_REGISTER |= LED_PIN_MASK;
+
+while (1)
+{
+    GPIO_OUTPUT_REGISTER |= LED_PIN_MASK;
+    delay_ms(1000);
+
+    GPIO_OUTPUT_REGISTER &= ~LED_PIN_MASK;
+    delay_ms(1000);
+}</code></pre>
+
+  <p>
+    Before using direct register programming, consult the selected
+    microcontroller datasheet and reference manual. Confirm the GPIO
+    register address, pin mapping, clock configuration and electrical
+    limits.
+  </p>
+
+  <h2>13. Practical Procedure</h2>
+  <ol>
+    <li>Connect the Arduino Uno R3 to the Android phone using a compatible USB OTG adapter and data cable.</li>
+    <li>Open a compatible Arduino programming application.</li>
+    <li>Select the correct board: Arduino Uno.</li>
+    <li>Select the correct connection or port if the application requires it.</li>
+    <li>Enter the LED blinking sketch.</li>
+    <li>Compile the program.</li>
+    <li>Upload the program to the Arduino Uno R3.</li>
+    <li>Observe the onboard LED blinking.</li>
+    <li>Change the delay value and upload again.</li>
+  </ol>
+
+  <h2>14. Troubleshooting</h2>
+  <table>
+    <tr>
+      <th>Problem</th>
+      <th>Possible Cause</th>
+      <th>Solution</th>
+    </tr>
+    <tr>
+      <td>LED does not turn ON</td>
+      <td>Wrong polarity</td>
+      <td>Check anode and cathode.</td>
+    </tr>
+    <tr>
+      <td>External LED does not work</td>
+      <td>Incorrect wiring</td>
+      <td>Check resistor, pin and GND connections.</td>
+    </tr>
+    <tr>
+      <td>Upload fails</td>
+      <td>Wrong board or connection</td>
+      <td>Check board selection, USB data cable and port.</td>
+    </tr>
+    <tr>
+      <td>LED stays ON</td>
+      <td>Program not running as expected</td>
+      <td>Verify the loop and delay statements.</td>
+    </tr>
+    <tr>
+      <td>LED is damaged</td>
+      <td>Excessive current</td>
+      <td>Use a correctly calculated series resistor.</td>
+    </tr>
+  </table>
+
+  <h2>15. Engineering Applications</h2>
+  <ul>
+    <li>Power and operating status indicators.</li>
+    <li>Industrial control panel status indication.</li>
+    <li>PLC input and output status indication.</li>
+    <li>Communication activity indicators.</li>
+    <li>Fault and alarm indication systems.</li>
+    <li>Embedded system debugging.</li>
+  </ul>
+
+  <h2>16. Practical Assignments</h2>
+  <ol>
+    <li>Blink the onboard LED with a one-second ON and OFF interval.</li>
+    <li>Connect an external LED to digital pin 8 using a 330 Ω resistor.</li>
+    <li>Change the blinking interval to 500 ms.</li>
+    <li>Make the LED ON for 2 seconds and OFF for 500 ms.</li>
+    <li>Calculate the frequency and duty cycle for your modified program.</li>
+  </ol>
+
+  <h2>17. Assessment Questions</h2>
+  <ol>
+    <li>What is the full form of LED?</li>
+    <li>What are the anode and cathode terminals?</li>
+    <li>Why is a current-limiting resistor necessary?</li>
+    <li>What is GPIO?</li>
+    <li>What is the purpose of pinMode()?</li>
+    <li>What is the difference between HIGH and LOW?</li>
+    <li>What is the purpose of setup() and loop()?</li>
+    <li>Calculate the frequency when the total blinking period is 4 seconds.</li>
+    <li>What is the duty cycle when ON time is 1 second and OFF time is 3 seconds?</li>
+    <li>Why must MCU-specific register addresses be verified before use?</li>
+  </ol>
+
+  <h2>18. Day 12 Summary</h2>
+  <ul>
+    <li>An LED is a polarity-sensitive semiconductor device.</li>
+    <li>A series resistor limits LED current.</li>
+    <li>GPIO pins can be configured as digital inputs or outputs.</li>
+    <li>Arduino pinMode() configures the pin direction.</li>
+    <li>digitalWrite() controls the digital output level.</li>
+    <li>delay() creates a time delay in the Arduino sketch.</li>
+    <li>LED blinking is a basic test of microcontroller output control.</li>
+  </ul>
+
+  <div class="lesson-nav">
+    <a href="day-011.html">← Previous: Day 11</a>
+    <a href="../index.html">Course Home</a>
+    <a href="day-013.html">Next: Day 13 →</a>
+  </div>
+
+</main>
+</body>
+</html>
