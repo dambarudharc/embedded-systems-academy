@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Day 11 Embedded C lesson: Bitwise operators">
+<title>Day 11 - Bitwise Operators in Embedded C</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+.lesson-content {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 20px;
+    line-height: 1.7;
+}
+.lesson-content h2 { margin-top: 30px; }
+.lesson-content pre {
+    overflow-x: auto;
+    padding: 15px;
+    border-radius: 8px;
+    background: #172033;
+    color: #e5e7eb;
+}
+.lesson-content table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.lesson-content th,
+.lesson-content td {
+    padding: 10px;
+    border: 1px solid #888;
+    text-align: left;
+}
+.lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+}
+.lesson-nav a {
+    padding: 10px 15px;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+<main class="lesson-content">
+
+<header>
+<h1>Day 11: Bitwise Operators in Embedded C</h1>
+<p><strong>Course:</strong> 102-Day Embedded Systems Academy</p>
+<p><strong>Level:</strong> Beginner</p>
+<p><strong>Topic:</strong> Bitwise AND, OR, XOR, NOT and bit masking</p>
+</header>
+
+<hr>
+
+<h2>1. Learning Objectives</h2>
+<ul>
+<li>Understand binary numbers and individual bits.</li>
+<li>Learn bitwise AND, OR, XOR and NOT.</li>
+<li>Understand bit masking.</li>
+<li>Set, clear and toggle individual bits.</li>
+<li>Apply bitwise operators to embedded registers.</li>
+</ul>
+
+<h2>2. What is a Bit?</h2>
+<p>
+A bit is the smallest unit of digital information. It can have
+one of two values: 0 or 1.
+</p>
+<p>
+A group of 8 bits forms one byte.
+</p>
+
+<pre><code>Decimal:  10
+Binary:   00001010
+
+Decimal:  12
+Binary:   00001100</code></pre>
+
+<h2>3. Bitwise AND (&amp;)</h2>
+<p>
+AND produces 1 only when both corresponding input bits are 1.
+</p>
+
+<table>
+<tr><th>A</th><th>B</th><th>A &amp; B</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</table>
+
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    unsigned int a = 10;
+    unsigned int b = 12;
+
+    printf("AND = %u\n", a &amp; b);
+
+    return 0;
+}</code></pre>
+
+<p>Binary calculation:</p>
+<pre><code>  00001010
+&amp; 00001100
+-----------
+  00001000
+
+Result = 8</code></pre>
+
+<h2>4. Bitwise OR (|)</h2>
+<p>
+OR produces 1 when at least one corresponding input bit is 1.
+</p>
+
+<table>
+<tr><th>A</th><th>B</th><th>A | B</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td></tr>
+</table>
+
+<pre><code>  00001010
+| 00001100
+-----------
+  00001110
+
+Result = 14</code></pre>
+
+<h2>5. Bitwise XOR (^)</h2>
+<p>
+XOR produces 1 when the corresponding input bits are different.
+</p>
+
+<pre><code>  00001010
+^ 00001100
+-----------
+  00000110
+
+Result = 6</code></pre>
+
+<h2>6. Bitwise NOT (~)</h2>
+<p>
+NOT inverts each bit: 0 becomes 1 and 1 becomes 0.
+</p>
+
+<pre><code>unsigned char value = 10;
+unsigned char result = (unsigned char)~value;</code></pre>
+
+<p>
+For an 8-bit unsigned value, the result is 245 because
+00001010 becomes 11110101.
+</p>
+
+<h2>7. Bitwise Operator Summary</h2>
+<table>
+<tr><th>Operator</th><th>Operation</th></tr>
+<tr><td>&amp;</td><td>Bitwise AND</td></tr>
+<tr><td>|</td><td>Bitwise OR</td></tr>
+<tr><td>^</td><td>Bitwise XOR</td></tr>
+<tr><td>~</td><td>Bitwise NOT</td></tr>
+</table>
+
+<h2>8. Practical 1: Set a Bit</h2>
+<p>
+To set bit number 2, use the OR operator and a bit mask.
+Bit numbering starts at zero from the least significant bit.
+</p>
+
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+
+int main(void)
+{
+    uint8_t value = 0;
+    value |= (uint8_t)(1U &lt;&lt; 2);
+
+    printf("Value = %u\n", (unsigned)value);
+
+    return 0;
+}</code></pre>
+
+<p>Output: 4</p>
+
+<h2>9. Practical 2: Clear a Bit</h2>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+
+int main(void)
+{
+    uint8_t value = 15;
+
+    value &amp;= (uint8_t)~(1U &lt;&lt; 2);
+
+    printf("Value = %u\n", (unsigned)value);
+
+    return 0;
+}</code></pre>
+
+<p>Output: 11</p>
+
+<h2>10. Practical 3: Toggle a Bit</h2>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+
+int main(void)
+{
+    uint8_t value = 8;
+
+    value ^= (uint8_t)(1U &lt;&lt; 3);
+
+    printf("Value = %u\n", (unsigned)value);
+
+    return 0;
+}</code></pre>
+
+<p>Output: 0</p>
+
+<h2>11. Practical 4: Check a Bit</h2>
+<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+
+int main(void)
+{
+    uint8_t status = 5;
+
+    if ((status &amp; (1U &lt;&lt; 2)) != 0U)
+    {
+        printf("Bit 2 is SET\n");
+    }
+    else
+    {
+        printf("Bit 2 is CLEAR\n");
+    }
+
+    return 0;
+}</code></pre>
+
+<h2>12. Embedded Systems Applications</h2>
+<ul>
+<li>Configuring GPIO registers.</li>
+<li>Enabling or disabling peripheral features.</li>
+<li>Checking hardware status flags.</li>
+<li>Handling communication control bits.</li>
+<li>Creating compact status information.</li>
+<li>Controlling individual output bits.</li>
+</ul>
+
+<h2>13. Important Programming Notes</h2>
+<ul>
+<li>Use unsigned integer types for bit manipulation where appropriate.</li>
+<li>Use parentheses to make operator precedence clear.</li>
+<li>Confirm the register width before modifying hardware registers.</li>
+<li>Do not modify reserved hardware register bits.</li>
+<li>Use device-specific documentation for register operations.</li>
+</ul>
+
+<h2>14. Assignment</h2>
+<ol>
+<li>Explain the bitwise AND operator.</li>
+<li>Differentiate between OR and XOR.</li>
+<li>What is bit masking?</li>
+<li>Write a program to set bit number 3.</li>
+<li>Write a program to clear bit number 2.</li>
+<li>Write a program to toggle bit number 1.</li>
+<li>Explain two applications of bitwise operators in microcontrollers.</li>
+</ol>
+
+<h2>15. Assessment Questions</h2>
+<ol>
+<li>Which operator performs bitwise AND?</li>
+<li>Which operator performs bitwise XOR?</li>
+<li>What is the result of 10 &amp; 12?</li>
+<li>Which operator is used to toggle a bit?</li>
+<li>What does a bit mask identify or modify?</li>
+</ol>
+
+<h2>16. Lesson Summary</h2>
+<p>
+Bitwise operators manipulate individual bits in integer values.
+They are fundamental to embedded C programming because microcontrollers
+use bits to configure peripherals, control GPIO pins and inspect
+hardware status registers.
+</p>
+
+<nav class="lesson-nav">
+<a href="day-010.html">Previous Lesson</a>
+<a href="../index.html">Home</a>
+<a href="day-012.html">Next Lesson</a>
+</nav>
+
+</main>
+</body>
+</html>
