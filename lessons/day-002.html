@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 - Data Types and Variables</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.lesson-content {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+.lesson-content section {
+  background: white;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 12px;
+}
+.lesson-content h2 { color: #12345a; }
+.lesson-content pre {
+  background: #17243a;
+  color: #e5f2ff;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.lesson-content li { margin-bottom: 9px; }
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lesson-nav a {
+  background: #12345a;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Embedded Systems Academy</h1>
+<p>Module 1: Embedded C Programming</p>
+<span>DAY 02 OF 30</span>
+</header>
+
+<main class="lesson-content">
+
+<section>
+<h2>Day 2: Data Types and Variables</h2>
+<p><b>Today's topic:</b> C language data types, variables and your first C program.</p>
+<h3>Learning Objectives</h3>
+<ul>
+<li>Understand variables and data types.</li>
+<li>Learn integer, character and floating-point data types.</li>
+<li>Understand signed and unsigned values.</li>
+<li>Write and compile your first C program.</li>
+<li>Understand why data types matter in embedded systems.</li>
+</ul>
+</section>
+
+<section>
+<h2>1. What is a Variable?</h2>
+<p>A variable is a named storage location used by a program to hold a value.</p>
+<p>Example:</p>
+<pre>
+int temperature = 25;
+</pre>
+<p>Here:</p>
+<ul>
+<li>int = data type</li>
+<li>temperature = variable name</li>
+<li>25 = stored value</li>
+</ul>
+</section>
+
+<section>
+<h2>2. What is a Data Type?</h2>
+<p>A data type specifies the kind of value a variable can store and how the compiler interprets it.</p>
+<table border="1" cellpadding="8" cellspacing="0">
+<tr><th>Data type</th><th>Purpose</th><th>Example</th></tr>
+<tr><td>char</td><td>Character or small integer</td><td>'A'</td></tr>
+<tr><td>int</td><td>Integer</td><td>100</td></tr>
+<tr><td>float</td><td>Decimal number</td><td>25.5f</td></tr>
+<tr><td>double</td><td>Higher precision floating point</td><td>3.14159</td></tr>
+</table>
+<p>Exact sizes depend on the C implementation and target processor.</p>
+</section>
+
+<section>
+<h2>3. Integer Data Types</h2>
+<p>Integer variables store whole numbers.</p>
+<pre>
+int motor_speed = 1500;
+short count = 100;
+long distance = 100000L;
+</pre>
+<p>For embedded systems, fixed-width types from stdint.h are often preferable when the required width matters.</p>
+<pre>
+#include &lt;stdint.h&gt;
+
+uint8_t relay_state = 1;
+uint16_t adc_value = 1023;
+int16_t temperature = -10;
+uint32_t pulse_count = 100000;
+</pre>
+</section>
+
+<section>
+<h2>4. Signed and Unsigned Variables</h2>
+<p><b>Signed:</b> Can represent negative and positive values.</p>
+<p><b>Unsigned:</b> Represents zero and positive values only.</p>
+<pre>
+int8_t temperature = -20;
+uint8_t relay = 1;
+</pre>
+<p>An 8-bit signed integer represents -128 to 127. An 8-bit unsigned integer represents 0 to 255.</p>
+</section>
+
+<section>
+<h2>5. Floating-Point Data Types</h2>
+<p>Floating-point types represent values with fractional parts.</p>
+<pre>
+float voltage = 230.5f;
+double current = 12.345;
+</pre>
+<p>Floating-point calculations can require more processing time and memory than integer calculations on some microcontrollers. Choose the type according to application requirements.</p>
+</section>
+
+<section>
+<h2>6. Your First C Program</h2>
+<pre>
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int voltage = 230;
+    float current = 5.5f;
+
+    printf("Voltage = %d V\n", voltage);
+    printf("Current = %.2f A\n", current);
+
+    return 0;
+}
+</pre>
+<h3>Expected Output</h3>
+<pre>
+Voltage = 230 V
+Current = 5.50 A
+</pre>
+<h3>Code Explanation</h3>
+<ul>
+<li>#include &lt;stdio.h&gt; provides standard input/output functions.</li>
+<li>main() is the program entry point.</li>
+<li>int voltage stores 230.</li>
+<li>float current stores 5.5.</li>
+<li>printf() displays the values.</li>
+<li>return 0 indicates successful program completion.</li>
+</ul>
+</section>
+
+<section>
+<h2>7. Practical: Compile Using Termux</h2>
+<p>Install the C compiler if it is not installed:</p>
+<pre>
+pkg install clang -y
+</pre>
+<p>Create a source file:</p>
+<pre>
+nano day2.c
+</pre>
+<p>Enter the C program from Section 6 and save it.</p>
+<p>Compile:</p>
+<pre>
+clang day2.c -o day2
+</pre>
+<p>Execute:</p>
+<pre>
+./day2
+</pre>
+</section>
+
+<section>
+<h2>8. Engineering Application</h2>
+<p>Consider a simple voltage measurement system:</p>
+<pre>
+float voltage = 230.5f;
+uint16_t adc = 512;
+uint8_t relay = 1;
+</pre>
+<ul>
+<li>voltage represents measured voltage.</li>
+<li>adc stores an ADC reading.</li>
+<li>relay represents an ON/OFF state.</li>
+</ul>
+<p>In a real controller, ADC conversion, scaling, calibration and relay output configuration must also be implemented.</p>
+</section>
+
+<section>
+<h2>9. Assignment</h2>
+<ol>
+<li>Define a variable.</li>
+<li>Explain the purpose of a data type.</li>
+<li>Differentiate signed and unsigned integers.</li>
+<li>Write a C program to display motor speed.</li>
+<li>Declare variables for voltage, current and relay state.</li>
+</ol>
+</section>
+
+<section>
+<h2>10. Assessment</h2>
+<p><b>Q1.</b> Which data type stores a decimal value?</p>
+<p>A. int &nbsp; B. float &nbsp; C. char</p>
+<p><b>Q2.</b> What is the range of uint8_t?</p>
+<p>A. 0–255 &nbsp; B. -128–127 &nbsp; C. 0–1023</p>
+<p><b>Q3.</b> Which function displays formatted output?</p>
+<p>A. scanf() &nbsp; B. printf() &nbsp; C. main()</p>
+<p><b>Answers:</b> Q1-B, Q2-A, Q3-B.</p>
+</section>
+
+<section class="lesson-nav">
+<a href="day-001.html">← Day 1</a>
+<a href="../index.html">Course Home</a>
+</section>
+
+</main>
+
+<footer>
+<p>Embedded Systems Academy © 2027</p>
+<p>Day 2 of 102</p>
+</footer>
+</body>
+</html>
