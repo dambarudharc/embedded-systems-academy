@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 13 - Bitwise Shift Operators | Embedded Systems Academy</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .lesson-content {
+      max-width: 950px;
+      margin: 25px auto;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    .lesson-content h2 { margin-top: 28px; }
+    .lesson-content pre {
+      overflow-x: auto;
+      padding: 16px;
+      border-radius: 8px;
+      background: #17202a;
+      color: #f5f5f5;
+    }
+    .lesson-content code { font-family: monospace; }
+    .lesson-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    .lesson-content th, .lesson-content td {
+      border: 1px solid #999;
+      padding: 9px;
+      text-align: left;
+    }
+    .lesson-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+    .lesson-nav a {
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      background: #1769aa;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<main class="lesson-content">
+
+  <h1>Day 13: Bitwise Shift Operators</h1>
+  <p><strong>Module:</strong> Embedded C and Microcontroller Programming</p>
+  <p><strong>Level:</strong> Beginner</p>
+  <p><strong>Practical Platform:</strong> Arduino Uno R3 / Embedded C</p>
+
+  <h2>1. Learning Objectives</h2>
+  <ul>
+    <li>Understand binary number representation.</li>
+    <li>Explain left-shift and right-shift operators.</li>
+    <li>Perform binary shift calculations manually.</li>
+    <li>Use shift operators in Embedded C programs.</li>
+    <li>Apply bit shifting to GPIO and register operations.</li>
+    <li>Understand overflow and signed integer considerations.</li>
+  </ul>
+
+  <h2>2. Introduction to Bitwise Shifting</h2>
+  <p>
+    A bitwise shift operator moves the bits of an integer to the
+    left or right by a specified number of positions.
+  </p>
+  <p>
+    Embedded systems use shift operations for bit manipulation,
+    register configuration, digital communication and hardware control.
+  </p>
+
+  <h2>3. Binary Number Review</h2>
+  <p>
+    A binary number uses only two digits: 0 and 1. Each binary
+    position represents a power of two.
+  </p>
+
+  <table>
+    <tr>
+      <th>Bit Position</th>
+      <th>7</th>
+      <th>6</th>
+      <th>5</th>
+      <th>4</th>
+      <th>3</th>
+      <th>2</th>
+      <th>1</th>
+      <th>0</th>
+    </tr>
+    <tr>
+      <td>Decimal Weight</td>
+      <td>128</td>
+      <td>64</td>
+      <td>32</td>
+      <td>16</td>
+      <td>8</td>
+      <td>4</td>
+      <td>2</td>
+      <td>1</td>
+    </tr>
+  </table>
+
+  <p>Example:</p>
+  <pre><code>Binary: 00000101
+Decimal: 5</code></pre>
+
+  <p>
+    The value is 5 because the bit positions for 4 and 1 are set:
+    4 + 1 = 5.
+  </p>
+
+  <h2>4. Left Shift Operator (<<)</h2>
+  <p>
+    The left-shift operator moves the bits towards the left by the
+    specified number of positions.
+  </p>
+
+  <p><strong>Syntax:</strong></p>
+  <pre><code>result = value << number_of_positions;</code></pre>
+
+  <h3>Example 1: Shift Left by One Position</h3>
+  <pre><code>Original: 00000101
+Shift 1:  00001010</code></pre>
+
+  <p>
+    Original binary value = 5
+  </p>
+  <p>
+    Result binary value = 10
+  </p>
+
+  <p>
+    For this positive unsigned example, shifting left by one
+    position multiplies the value by 2, provided no significant
+    bits are lost.
+  </p>
+
+  <h3>Example 2: Shift Left by Two Positions</h3>
+  <pre><code>Original: 00000101
+Shift 2:  00010100</code></pre>
+
+  <p>
+    Decimal calculation:
+  </p>
+  <p><strong>5 × 2² = 5 × 4 = 20</strong></p>
+
+  <h2>5. Right Shift Operator (>>)</h2>
+  <p>
+    The right-shift operator moves the bits towards the right by
+    the specified number of positions.
+  </p>
+
+  <p><strong>Syntax:</strong></p>
+  <pre><code>result = value >> number_of_positions;</code></pre>
+
+  <h3>Example 1: Shift Right by One Position</h3>
+  <pre><code>Original: 00001010
+Shift 1:  00000101</code></pre>
+
+  <p>
+    Original decimal value = 10
+  </p>
+  <p>
+    Result decimal value = 5
+  </p>
+
+  <h3>Example 2: Shift Right by Two Positions</h3>
+  <pre><code>Original: 00101000
+Shift 2:  00001010</code></pre>
+
+  <p>
+    Decimal calculation:
+  </p>
+  <p><strong>40 / 2² = 40 / 4 = 10</strong></p>
+
+  <h2>6. Comparison of Shift Operators</h2>
+  <table>
+    <tr>
+      <th>Operator</th>
+      <th>Operation</th>
+      <th>Example</th>
+      <th>Result</th>
+    </tr>
+    <tr>
+      <td>&lt;&lt;</td>
+      <td>Left shift</td>
+      <td>5 &lt;&lt; 1</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>&lt;&lt;</td>
+      <td>Left shift</td>
+      <td>5 &lt;&lt; 2</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>&gt;&gt;</td>
+      <td>Right shift</td>
+      <td>10 &gt;&gt; 1</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>&gt;&gt;</td>
+      <td>Right shift</td>
+      <td>40 &gt;&gt; 2</td>
+      <td>10</td>
+    </tr>
+  </table>
+
+  <h2>7. Embedded C Program: Left Shift</h2>
+  <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+
+int main(void)
+{
+    uint8_t value = 5;
+
+    uint16_t result = (uint16_t)value << 2;
+
+    printf("Original value = %u\n", (unsigned)value);
+    printf("After left shift = %u\n", (unsigned)result);
+
+    return 0;
+}</code></pre>
+
+  <p><strong>Expected output:</strong></p>
+  <pre><code>Original value = 5
+After left shift = 20</code></pre>
+
+  <h2>8. Embedded C Program: Right Shift</h2>
+  <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+
+int main(void)
+{
+    uint8_t value = 40;
+
+    uint8_t result = value >> 2;
+
+    printf("Original value = %u\n", (unsigned)value);
+    printf("After right shift = %u\n", (unsigned)result);
+
+    return 0;
+}</code></pre>
+
+  <p><strong>Expected output:</strong></p>
+  <pre><code>Original value = 40
+After right shift = 10</code></pre>
+
+  <h2>9. Using Shift Operators to Create Bit Masks</h2>
+  <p>
+    A bit mask is a binary value used to select or modify particular
+    bits in a register or variable.
+  </p>
+
+  <p>For example, create a mask for bit position 3:</p>
+
+  <pre><code>#include &lt;stdint.h&gt;
+
+uint8_t mask = (uint8_t)(1u << 3);</code></pre>
+
+  <p>
+    Binary result:
+  </p>
+  <pre><code>00000001
+    Shift left 3
+00001000</code></pre>
+
+  <p>
+    The resulting mask is decimal 8. It selects bit position 3,
+    counting from bit position 0.
+  </p>
+
+  <h2>10. Setting a Specific Bit</h2>
+  <p>
+    The bitwise OR operator can set a selected bit without changing
+    the other bits.
+  </p>
+
+  <pre><code>#include &lt;stdint.h&gt;
+
+uint8_t value = 0x00;
+uint8_t mask = (uint8_t)(1u << 3);
+
+value |= mask;</code></pre>
+
+  <p><strong>Before:</strong> 00000000</p>
+  <p><strong>Mask:</strong> 00001000</p>
+  <p><strong>After:</strong> 00001000</p>
+
+  <h2>11. Clearing a Specific Bit</h2>
+  <p>
+    The bitwise AND operator combined with the complement operator
+    can clear a selected bit.
+  </p>
+
+  <pre><code>#include &lt;stdint.h&gt;
+
+uint8_t value = 0xFF;
+uint8_t mask = (uint8_t)(1u << 3);
+
+value &amp;= (uint8_t)~mask;</code></pre>
+
+  <p>
+    This clears bit position 3 and leaves the other bits unchanged.
+  </p>
+
+  <h2>12. Checking a Specific Bit</h2>
+  <p>
+    Use bitwise AND to check whether a particular bit is set.
+  </p>
+
+  <pre><code>#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    uint8_t status = 0x08;
+    uint8_t mask = (uint8_t)(1u << 3);
+
+    if ((status &amp; mask) != 0u)
+    {
+        printf("Bit 3 is SET\n");
+    }
+    else
+    {
+        printf("Bit 3 is CLEAR\n");
+    }
+
+    return 0;
+}</code></pre>
+
+  <h2>13. Practical Example: Arduino LED Control</h2>
+  <p>
+    Arduino Uno R3 has a built-in LED associated with digital pin 13.
+    The following sketch uses a bit mask to represent bit position 5
+    in an 8-bit value. It demonstrates bit manipulation in software;
+    the mask itself does not directly control the Arduino GPIO pin.
+  </p>
+
+  <pre><code>#include &lt;Arduino.h&gt;
+#include &lt;stdint.h&gt;
+
+void setup()
+{
+    Serial.begin(9600);
+
+    uint8_t value = 1u;
+    uint8_t result = (uint8_t)(value &lt;&lt; 5);
+
+    Serial.print("Value after shift: ");
+    Serial.println(result);
+}
+
+void loop()
+{
+}</code></pre>
+
+  <p><strong>Expected Serial Monitor output:</strong></p>
+  <pre><code>Value after shift: 32</code></pre>
+
+  <h2>14. Shift Operations in Microcontrollers</h2>
+  <p>
+    Microcontroller peripherals contain control and status registers.
+    Each bit may represent an individual hardware function.
+  </p>
+
+  <p>Typical applications include:</p>
+  <ul>
+    <li>GPIO pin configuration.</li>
+    <li>Timer and counter configuration.</li>
+    <li>UART control registers.</li>
+    <li>SPI and I2C peripheral configuration.</li>
+    <li>Interrupt enable and status registers.</li>
+    <li>Data packing and extraction.</li>
+  </ul>
+
+  <p>
+    Actual register names, addresses and bit positions depend on the
+    selected microcontroller. Always consult its datasheet and
+    reference manual.
+  </p>
+
+  <h2>15. Important C Language Rules</h2>
+  <ul>
+    <li>Shift operators work on integer operands.</li>
+    <li>The right operand must be non-negative and smaller than the width of the promoted left operand.</li>
+    <li>Left shifting an unsigned value is defined modulo the unsigned type's range.</li>
+    <li>Do not assume left shifting a signed value is safe; it can cause undefined behavior.</li>
+    <li>Right shifting a negative signed value has implementation-defined behavior in C.</li>
+    <li>Use unsigned integer types for predictable bit manipulation.</li>
+    <li>Use parentheses to make operator precedence clear.</li>
+  </ul>
+
+  <h2>16. Common Programming Mistakes</h2>
+  <table>
+    <tr>
+      <th>Mistake</th>
+      <th>Correction</th>
+    </tr>
+    <tr>
+      <td>Using a negative shift count</td>
+      <td>Use a non-negative shift count.</td>
+    </tr>
+    <tr>
+      <td>Shifting by the type width or more</td>
+      <td>Keep the count smaller than the promoted operand width.</td>
+    </tr>
+    <tr>
+      <td>Using signed values for bit masks</td>
+      <td>Prefer unsigned integer types.</td>
+    </tr>
+    <tr>
+      <td>Forgetting parentheses</td>
+      <td>Write expressions such as (1u &lt;&lt; bit).</td>
+    </tr>
+    <tr>
+      <td>Assuming every MCU uses the same register layout</td>
+      <td>Verify the device reference manual.</td>
+    </tr>
+  </table>
+
+  <h2>17. Practical Assignments</h2>
+  <ol>
+    <li>Convert decimal 12 into an 8-bit binary number.</li>
+    <li>Calculate 12 &lt;&lt; 2 manually.</li>
+    <li>Calculate 48 &gt;&gt; 3 manually.</li>
+    <li>Write a C program that shifts 7 left by three positions.</li>
+    <li>Create a mask for bit position 6.</li>
+    <li>Write a program to set bit position 2.</li>
+    <li>Write a program to clear bit position 4.</li>
+    <li>Write a program to check whether bit position 5 is set.</li>
+  </ol>
+
+  <h2>18. Assessment Questions</h2>
+  <ol>
+    <li>What is a bitwise shift operator?</li>
+    <li>What is the difference between &lt;&lt; and &gt;&gt;?</li>
+    <li>Calculate 6 &lt;&lt; 2.</li>
+    <li>Calculate 32 &gt;&gt; 3.</li>
+    <li>What is a bit mask?</li>
+    <li>How do you set a particular bit?</li>
+    <li>How do you clear a particular bit?</li>
+    <li>Why are unsigned integer types useful in bit manipulation?</li>
+    <li>What happens if a shift count is negative or too large?</li>
+    <li>Give two applications of shift operators in embedded systems.</li>
+  </ol>
+
+  <h2>19. Day 13 Summary</h2>
+  <ul>
+    <li>Left shift moves bits towards higher bit positions.</li>
+    <li>Right shift moves bits towards lower bit positions.</li>
+    <li>Shift operators are written as &lt;&lt; and &gt;&gt;.</li>
+    <li>Shift operations are useful for creating bit masks.</li>
+    <li>Bit masks support setting, clearing and checking individual bits.</li>
+    <li>Unsigned types are preferred for predictable bit manipulation.</li>
+    <li>MCU register operations must follow the device reference manual.</li>
+  </ul>
+
+  <div class="lesson-nav">
+    <a href="day-012.html">← Previous: Day 12</a>
+    <a href="../index.html">Course Home</a>
+    <a href="day-014.html">Next: Day 14 →</a>
+  </div>
+
+</main>
+</body>
+</html>
