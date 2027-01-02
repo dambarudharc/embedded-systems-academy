@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 6 - Build Process and Analysing Embedded C Code</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="container">
+<h1>Day 6: Build Process and Analysing Embedded C Code</h1>
+
+<h2>Learning Objectives</h2>
+<ul>
+<li>Understand preprocessing, compilation, assembly and linking.</li>
+<li>Understand source, assembly and object files.</li>
+<li>Compile and execute Embedded C examples.</li>
+<li>Identify and correct compiler errors.</li>
+</ul>
+
+<h2>Build Process</h2>
+<p>The build process converts human-readable C source code into executable machine instructions.</p>
+<ol>
+<li>Preprocessing: handles header files and macros.</li>
+<li>Compilation: translates C into assembly.</li>
+<li>Assembly: creates object files.</li>
+<li>Linking: combines object files and libraries.</li>
+</ol>
+
+<h2>Practical: Electrical Power Calculation</h2>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int voltage = 24;
+    int current = 5;
+    int power = voltage * current;
+
+    printf("Voltage = %d V\n", voltage);
+    printf("Current = %d A\n", current);
+    printf("Power = %d W\n", power);
+
+    return 0;
+}</code></pre>
+
+<h2>Termux Commands</h2>
+<pre><code>pkg install clang
+clang main.c -o main
+./main
+clang -E main.c -o main.i
+clang -S main.c -o main.s
+clang -c main.c -o main.o</code></pre>
+
+<h2>Assignment</h2>
+<ol>
+<li>Explain all four build stages.</li>
+<li>What is an object file?</li>
+<li>Explain the function of a linker.</li>
+<li>Why is target-specific compilation important?</li>
+<li>Write a program to calculate electrical power.</li>
+</ol>
+
+<h2>Assessment</h2>
+<ol>
+<li>Which stage expands header files?</li>
+<li>Which file contains object code?</li>
+<li>What does the linker do?</li>
+<li>Why do microcontrollers need target-specific compilation?</li>
+</ol>
+
+<nav>
+<a href="day-005.html">Previous Lesson</a> |
+<a href="../index.html">Home</a> |
+<a href="day-007.html">Next Lesson</a>
+</nav>
+</main>
+</body>
+</html>
