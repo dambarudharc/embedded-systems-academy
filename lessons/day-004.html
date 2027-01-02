@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 4 - How to Write Functions</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.lesson-content{max-width:850px;margin:auto;padding:18px}
+.lesson-content section{background:white;padding:20px;margin:18px 0;border-radius:12px}
+.lesson-content h2{color:#12345a}
+.lesson-content pre{background:#17243a;color:#e5f2ff;padding:15px;border-radius:8px;overflow-x:auto}
+.lesson-content li{margin-bottom:9px}
+.lesson-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lesson-nav a{background:#12345a;color:white;padding:12px;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Embedded Systems Academy</h1>
+<p>Module 1: Embedded C Programming</p>
+<span>DAY 04 OF 30</span>
+</header>
+
+<main class="lesson-content">
+
+<section>
+<h2>Day 4: How to Write Functions</h2>
+<p><b>Today's topic:</b> Function declaration, definition, calling, parameters and return values.</p>
+
+<h3>Learning Objectives</h3>
+<ul>
+<li>Understand functions in C.</li>
+<li>Learn function declaration and definition.</li>
+<li>Understand parameters and arguments.</li>
+<li>Understand return values.</li>
+<li>Write reusable embedded C functions.</li>
+<li>Apply functions to hardware-control logic.</li>
+</ul>
+</section>
+
+<section>
+<h2>1. What is a Function?</h2>
+<p>A function is a named block of code designed to perform a particular task.</p>
+
+<p>In embedded programming, functions help separate different operations such as:</p>
+<ul>
+<li>Reading a sensor.</li>
+<li>Controlling a motor.</li>
+<li>Switching a relay.</li>
+<li>Reading a push button.</li>
+<li>Sending UART data.</li>
+</ul>
+
+<pre>
+main()
+  |
+  |---- read_sensor()
+  |
+  |---- process_data()
+  |
+  |---- control_motor()
+</pre>
+</section>
+
+<section>
+<h2>2. Basic Function Syntax</h2>
+
+<pre>
+return_type function_name(parameters)
+{
+    // Statements
+    return value;
+}
+</pre>
+
+<p>Components:</p>
+<ul>
+<li><b>Return type:</b> Type of value returned.</li>
+<li><b>Function name:</b> Identifier of the function.</li>
+<li><b>Parameters:</b> Input values accepted by the function.</li>
+<li><b>Function body:</b> Instructions executed by the function.</li>
+</ul>
+</section>
+
+<section>
+<h2>3. Your First Function</h2>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+void greeting(void)
+{
+    printf("Welcome to Embedded C!");
+}
+
+int main(void)
+{
+    greeting();
+
+    return 0;
+}
+</pre>
+
+<h3>Expected output</h3>
+<pre>
+Welcome to Embedded C!
+</pre>
+
+<p>Explanation:</p>
+<ul>
+<li>void means the function returns no value.</li>
+<li>greeting is the function name.</li>
+<li>greeting() calls the function.</li>
+<li>main() is the program entry point.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Function Declaration and Definition</h2>
+
+<p>A declaration tells the compiler about a function before it is called.</p>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+void motor_start(void);
+
+int main(void)
+{
+    motor_start();
+    return 0;
+}
+
+void motor_start(void)
+{
+    printf("Motor started");
+}
+</pre>
+
+<p><b>Function declaration:</b> void motor_start(void);</p>
+<p><b>Function definition:</b> The block containing the actual instructions.</p>
+<p><b>Function call:</b> motor_start();</p>
+</section>
+
+<section>
+<h2>5. Functions with Parameters</h2>
+
+<p>Parameters allow a function to receive input data.</p>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+void display_voltage(float voltage)
+{
+    printf("Voltage = %.2f V\n", voltage);
+}
+
+int main(void)
+{
+    display_voltage(230.5f);
+    display_voltage(220.0f);
+
+    return 0;
+}
+</pre>
+
+<h3>Expected output</h3>
+<pre>
+Voltage = 230.50 V
+Voltage = 220.00 V
+</pre>
+
+<p>Here, voltage is a parameter and the values passed during calls are arguments.</p>
+</section>
+
+<section>
+<h2>6. Functions with Return Values</h2>
+
+<p>A function can calculate a result and return it to the calling function.</p>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int add(int a, int b)
+{
+    return a + b;
+}
+
+int main(void)
+{
+    int result = add(10, 20);
+
+    printf("Result = %d\n", result);
+
+    return 0;
+}
+</pre>
+
+<h3>Expected output</h3>
+<pre>
+Result = 30
+</pre>
+</section>
+
+<section>
+<h2>7. Embedded Engineering Example: Motor Control Logic</h2>
+
+<p>Consider a simplified motor-control decision function.</p>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int motor_permit(int start_button,
+                 int stop_button)
+{
+    if (start_button == 1 &&
+        stop_button == 0)
+    {
+        return 1;
+    }
+
+    return 0;
+}
+
+int main(void)
+{
+    int start = 1;
+    int stop = 0;
+
+    int permit = motor_permit(start, stop);
+
+    if (permit == 1)
+    {
+        printf("Motor run permitted\n");
+    }
+    else
+    {
+        printf("Motor stopped\n");
+    }
+
+    return 0;
+}
+</pre>
+
+<h3>Expected output</h3>
+<pre>
+Motor run permitted
+</pre>
+
+<p>This is only a software demonstration. Real motor starters require properly designed electrical protection, interlocks and hardware safety circuits. A software function alone is not a safety system.</p>
+</section>
+
+<section>
+<h2>8. Types of Functions</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+<tr><th>Function type</th><th>Example</th></tr>
+<tr><td>No argument, no return</td><td>void start(void)</td></tr>
+<tr><td>Argument, no return</td><td>void display(int x)</td></tr>
+<tr><td>No argument, return</td><td>int read_value(void)</td></tr>
+<tr><td>Argument and return</td><td>int add(int a,int b)</td></tr>
+</table>
+</section>
+
+<section>
+<h2>9. Why Functions Are Important in Embedded Systems</h2>
+
+<ul>
+<li><b>Modularity:</b> Divides a large program into smaller parts.</li>
+<li><b>Reusability:</b> Allows the same operation to be called repeatedly.</li>
+<li><b>Debugging:</b> Makes errors easier to isolate.</li>
+<li><b>Maintenance:</b> Simplifies future modifications.</li>
+<li><b>Readability:</b> Makes code easier to understand.</li>
+</ul>
+</section>
+
+<section>
+<h2>10. Practical Exercise in Termux</h2>
+
+<p>Create a C file:</p>
+<pre>
+nano day4.c
+</pre>
+
+<p>Enter this program:</p>
+<pre>
+#include &lt;stdio.h&gt;
+
+float calculate_power(float voltage,
+                      float current)
+{
+    return voltage * current;
+}
+
+int main(void)
+{
+    float power;
+
+    power = calculate_power(230.0f, 5.0f);
+
+    printf("Power = %.2f W\n", power);
+
+    return 0;
+}
+</pre>
+
+<p>Compile and execute:</p>
+<pre>
+clang day4.c -o day4
+./day4
+</pre>
+
+<h3>Expected output</h3>
+<pre>
+Power = 1150.00 W
+</pre>
+
+<p>This example calculates apparent electrical power using voltage multiplied by current. For AC real power, power factor must also be considered.</p>
+</section>
+
+<section>
+<h2>11. Assignment</h2>
+
+<ol>
+<li>Define a function in C.</li>
+<li>Differentiate function declaration and definition.</li>
+<li>What is a function parameter?</li>
+<li>What is a return value?</li>
+<li>Write a function to calculate the square of a number.</li>
+<li>Write a function to calculate motor power from voltage and current.</li>
+<li>Create a function to check whether a relay command is ON or OFF.</li>
+</ol>
+</section>
+
+<section>
+<h2>12. Assessment Questions</h2>
+
+<p><b>Q1.</b> Which keyword indicates that a function returns no value?</p>
+<p>A. int &nbsp; B. void &nbsp; C. float</p>
+
+<p><b>Q2.</b> Which statement returns a value from a function?</p>
+<p>A. break &nbsp; B. return &nbsp; C. continue</p>
+
+<p><b>Q3.</b> Which function is the normal entry point of a C program?</p>
+<p>A. start() &nbsp; B. main() &nbsp; C. display()</p>
+
+<p><b>Q4.</b> What is the main advantage of functions?</p>
+<p>A. Code reusability &nbsp; B. More wiring &nbsp; C. More memory addresses</p>
+
+<p><b>Answers:</b> Q1-B, Q2-B, Q3-B, Q4-A.</p>
+</section>
+
+<section>
+<h2>13. Day 4 Completion Checklist</h2>
+<ul>
+<li>Understand function syntax.</li>
+<li>Understand function declaration and definition.</li>
+<li>Understand parameters and arguments.</li>
+<li>Understand return values.</li>
+<li>Compile and execute practical programs.</li>
+<li>Complete the assignment and assessment.</li>
+</ul>
+</section>
+
+<section class="lesson-nav">
+<a href="day-003.html">← Day 3</a>
+<a href="../index.html">Course Home</a>
+<a href="day-005.html">Day 5 →</a>
+</section>
+
+</main>
+
+<footer>
+<p>Embedded Systems Academy © 2027</p>
+<p>Day 4 of 102</p>
+</footer>
+
+</body>
+</html>
