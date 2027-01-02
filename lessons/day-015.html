@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 15 - const Type Qualifier | Embedded Systems Academy</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .lesson-content {
+      max-width: 950px;
+      margin: 25px auto;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    .lesson-content h2 { margin-top: 28px; }
+    .lesson-content pre {
+      overflow-x: auto;
+      padding: 16px;
+      border-radius: 8px;
+      background: #17202a;
+      color: #f5f5f5;
+    }
+    .lesson-content code { font-family: monospace; }
+    .lesson-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    .lesson-content th, .lesson-content td {
+      border: 1px solid #999;
+      padding: 9px;
+      text-align: left;
+    }
+    .lesson-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+    .lesson-nav a {
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      background: #1769aa;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<main class="lesson-content">
+
+  <h1>Day 15: const Type Qualifier</h1>
+  <p><strong>Module:</strong> Embedded C and Microcontroller Programming</p>
+  <p><strong>Level:</strong> Beginner</p>
+  <p><strong>Practical Platform:</strong> Embedded C / Arduino Uno R3</p>
+
+  <h2>1. Learning Objectives</h2>
+  <ul>
+    <li>Understand the meaning of the const keyword.</li>
+    <li>Declare constant variables in C.</li>
+    <li>Understand the difference between const and non-const variables.</li>
+    <li>Use const with pointers.</li>
+    <li>Apply const in embedded applications.</li>
+    <li>Understand how const improves program safety and readability.</li>
+  </ul>
+
+  <h2>2. What Is const?</h2>
+  <p>
+    In C, const is a type qualifier. It specifies that an object
+    cannot be modified through the particular const-qualified
+    access path after initialization.
+  </p>
+
+  <p><strong>Syntax:</strong></p>
+  <pre><code>const data_type variable_name = value;</code></pre>
+
+  <p><strong>Example:</strong></p>
+  <pre><code>const int voltage = 5;</code></pre>
+
+  <p>
+    The variable voltage is initialized with the value 5. Attempting
+    to modify it through this const-qualified variable is not allowed.
+  </p>
+
+  <h2>3. Normal Variable vs const Variable</h2>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int temperature = 25;
+    const int maximumTemperature = 100;
+
+    temperature = 30;
+
+    printf("Temperature: %d\n", temperature);
+    printf("Maximum: %d\n", maximumTemperature);
+
+    return 0;
+}</code></pre>
+
+  <p><strong>Expected output:</strong></p>
+  <pre><code>Temperature: 30
+Maximum: 100</code></pre>
+
+  <table>
+    <tr>
+      <th>Normal Variable</th>
+      <th>const Variable</th>
+    </tr>
+    <tr>
+      <td>Can be modified.</td>
+      <td>Cannot be modified through its const-qualified access path.</td>
+    </tr>
+    <tr>
+      <td>Can be declared without initialization.</td>
+      <td>Must be initialized before use in ordinary C object declarations.</td>
+    </tr>
+    <tr>
+      <td>Suitable for changing data.</td>
+      <td>Suitable for values that should remain unchanged.</td>
+    </tr>
+  </table>
+
+  <h2>4. Attempting to Modify a const Variable</h2>
+  <pre><code>int main(void)
+{
+    const int limit = 50;
+
+    limit = 100;   // Constraint violation
+
+    return 0;
+}</code></pre>
+
+  <p>
+    A conforming C compiler must diagnose this constraint violation.
+    The program should not be used as a valid example.
+  </p>
+
+  <h2>5. const with Different Data Types</h2>
+  <pre><code>const int count = 10;
+const float referenceVoltage = 5.0f;
+const char systemName[] = "Controller";
+const unsigned int timeoutMs = 1000u;</code></pre>
+
+  <p>
+    The const qualifier can be used with integer, floating-point,
+    character and other object types.
+  </p>
+
+  <h2>6. const and Pointers</h2>
+  <p>
+    When const is used with pointers, its position determines
+    whether the pointed-to data or the pointer itself is protected
+    from modification through that declaration.
+  </p>
+
+  <h3>6.1 Pointer to const Data</h3>
+  <pre><code>int value = 10;
+
+const int *ptr = &amp;value;</code></pre>
+
+  <p>
+    The data cannot be modified through ptr, but ptr can be made
+    to point to another compatible object.
+  </p>
+
+  <pre><code>int first = 10;
+int second = 20;
+
+const int *ptr = &amp;first;
+
+ptr = &amp;second;   // Allowed
+// *ptr = 30;    // Not allowed through ptr</code></pre>
+
+  <h3>6.2 Const Pointer</h3>
+  <pre><code>int value = 10;
+
+int *const ptr = &amp;value;</code></pre>
+
+  <p>
+    The pointer cannot be changed to point somewhere else after
+    initialization, but the pointed-to data can be modified through
+    ptr.
+  </p>
+
+  <pre><code>int value = 10;
+int *const ptr = &amp;value;
+
+*ptr = 25;       // Allowed
+// ptr = NULL;   // Not allowed</code></pre>
+
+  <h3>6.3 Const Pointer to Const Data</h3>
+  <pre><code>int value = 10;
+
+const int *const ptr = &amp;value;</code></pre>
+
+  <p>
+    Neither the pointer nor the pointed-to data can be modified
+    through ptr.
+  </p>
+
+  <table>
+    <tr>
+      <th>Declaration</th>
+      <th>Modify Data Through Pointer?</th>
+      <th>Change Pointer?</th>
+    </tr>
+    <tr>
+      <td>const int *ptr</td>
+      <td>No</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td>int *const ptr</td>
+      <td>Yes</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>const int *const ptr</td>
+      <td>No</td>
+      <td>No</td>
+    </tr>
+  </table>
+
+  <h2>7. const in Embedded Systems</h2>
+  <p>
+    Embedded software often contains calibration values, fixed
+    thresholds, lookup tables and configuration parameters.
+    These values should not be accidentally modified during
+    normal program execution.
+  </p>
+
+  <p><strong>Example: Temperature Limit</strong></p>
+  <pre><code>#include &lt;stdint.h&gt;
+
+const uint16_t MAX_TEMPERATURE = 80u;
+
+uint16_t temperature = 45u;
+
+int main(void)
+{
+    if (temperature &gt; MAX_TEMPERATURE)
+    {
+        // Activate alarm output
+    }
+
+    return 0;
+}</code></pre>
+
+  <p>
+    MAX_TEMPERATURE is a fixed application threshold. The
+    temperature variable can change as new sensor readings arrive.
+  </p>
+
+  <h2>8. const with Function Parameters</h2>
+  <p>
+    A function can receive a pointer to const data when it only
+    needs to read the data and must not modify it through that pointer.
+  </p>
+
+  <pre><code>#include &lt;stdio.h&gt;
+
+void displayValue(const int *ptr)
+{
+    printf("Value = %d\n", *ptr);
+}
+
+int main(void)
+{
+    int sensorValue = 75;
+
+    displayValue(&amp;sensorValue);
+
+    return 0;
+}</code></pre>
+
+  <p><strong>Expected output:</strong></p>
+  <pre><code>Value = 75</code></pre>
+
+  <p>
+    The function can read the value but cannot assign a new value
+    through ptr.
+  </p>
+
+  <h2>9. const with Arrays</h2>
+  <p>
+    A const-qualified array prevents its elements from being
+    modified through the array name.
+  </p>
+
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    const int sensorTable[5] = {
+        10, 20, 30, 40, 50
+    };
+
+    for (int i = 0; i &lt; 5; i++)
+    {
+        printf("%d\n", sensorTable[i]);
+    }
+
+    return 0;
+}</code></pre>
+
+  <h2>10. Arduino Practical: Fixed Blink Interval</h2>
+  <p>
+    Use a const variable to define the LED blinking interval.
+    This makes the timing parameter easier to identify and maintain.
+  </p>
+
+  <pre><code>const unsigned long BLINK_INTERVAL = 500UL;
+
+void setup()
+{
+    pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop()
+{
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(BLINK_INTERVAL);
+
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(BLINK_INTERVAL);
+}</code></pre>
+
+  <p>
+    BLINK_INTERVAL is a constant value representing 500 milliseconds.
+    The program uses this value for both ON and OFF delays.
+  </p>
+
+  <h2>11. const and #define</h2>
+  <p>
+    Both const declarations and preprocessor macros can represent
+    fixed values, but they work differently.
+  </p>
+
+  <pre><code>#define MAX_COUNT 100
+
+const unsigned int MIN_COUNT = 10u;</code></pre>
+
+  <table>
+    <tr>
+      <th>Feature</th>
+      <th>#define</th>
+      <th>const</th>
+    </tr>
+    <tr>
+      <td>Processing</td>
+      <td>Preprocessor replacement</td>
+      <td>Compiler type-qualified object</td>
+    </tr>
+    <tr>
+      <td>Data type</td>
+      <td>No declared object type</td>
+      <td>Has a declared type</td>
+    </tr>
+    <tr>
+      <td>Scope</td>
+      <td>Controlled by preprocessor directives</td>
+      <td>Follows C declaration scope rules</td>
+    </tr>
+    <tr>
+      <td>Debugging</td>
+      <td>May not appear as an object</td>
+      <td>Can be represented as an object</td>
+    </tr>
+  </table>
+
+  <h2>12. Important Engineering Considerations</h2>
+  <ul>
+    <li>const does not automatically mean that an object is stored in ROM or Flash.</li>
+    <li>Storage placement depends on the compiler, target architecture and linker configuration.</li>
+    <li>const does not guarantee that an object cannot be changed through every possible mechanism.</li>
+    <li>Do not cast away const and attempt to modify an object that was originally defined as const; this results in undefined behavior.</li>
+    <li>Use const for values that functions should read but not modify.</li>
+    <li>Use volatile for objects that can change outside the normal program flow, such as memory-mapped hardware registers or certain interrupt-shared variables.</li>
+  </ul>
+
+  <h2>13. Practical Assignment</h2>
+  <ol>
+    <li>Declare a const integer named MAX_SPEED with value 150.</li>
+    <li>Declare a const float named SUPPLY_VOLTAGE with value 24.0.</li>
+    <li>Write a program that displays a const sensor threshold.</li>
+    <li>Create a function that receives a pointer to const integer data.</li>
+    <li>Declare a const array containing five temperature values.</li>
+    <li>Modify the Arduino LED program to use a const blink interval.</li>
+    <li>Write three examples showing the difference between pointer to const and const pointer.</li>
+  </ol>
+
+  <h2>14. Assessment Questions</h2>
+  <ol>
+    <li>What is a type qualifier in C?</li>
+    <li>What is the purpose of const?</li>
+    <li>Can a const variable be modified through its declared access path?</li>
+    <li>What is the difference between const int *ptr and int *const ptr?</li>
+    <li>What does const int *const ptr mean?</li>
+    <li>Can a function receive a pointer to const data?</li>
+    <li>Does const automatically place a variable in Flash memory?</li>
+    <li>What is the difference between const and #define?</li>
+    <li>Why is const useful for embedded configuration values?</li>
+    <li>What is the difference between const and volatile?</li>
+  </ol>
+
+  <h2>15. Day 15 Summary</h2>
+  <ul>
+    <li>const is a C type qualifier.</li>
+    <li>It prevents modification through a const-qualified access path.</li>
+    <li>It can be applied to variables, arrays and pointer declarations.</li>
+    <li>Pointer const placement changes its meaning.</li>
+    <li>const improves program clarity and protects configuration values.</li>
+    <li>const does not automatically guarantee Flash or ROM placement.</li>
+    <li>const and volatile solve different programming requirements.</li>
+  </ul>
+
+  <div class="lesson-nav">
+    <a href="day-014.html">← Previous: Day 14</a>
+    <a href="../index.html">Course Home</a>
+    <a href="day-016.html">Next: Day 16 →</a>
+  </div>
+
+</main>
+</body>
+</html>
