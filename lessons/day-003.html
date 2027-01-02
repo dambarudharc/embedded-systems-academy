@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 3 - Address Variables and Storage Classes</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.lesson-content {
+ max-width:850px;
+ margin:auto;
+ padding:18px;
+}
+.lesson-content section {
+ background:white;
+ padding:20px;
+ margin:18px 0;
+ border-radius:12px;
+}
+.lesson-content h2 {color:#12345a;}
+.lesson-content pre {
+ background:#17243a;
+ color:#e5f2ff;
+ padding:15px;
+ border-radius:8px;
+ overflow-x:auto;
+}
+.lesson-content li {margin-bottom:9px;}
+.lesson-nav {
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+}
+.lesson-nav a {
+ background:#12345a;
+ color:white;
+ padding:12px;
+ border-radius:8px;
+ text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Embedded Systems Academy</h1>
+<p>Module 1: Embedded C Programming</p>
+<span>DAY 03 OF 30</span>
+</header>
+
+<main class="lesson-content">
+
+<section>
+<h2>Day 3: Address Variables and Storage Classes</h2>
+<p><b>Today's topic:</b> Memory addresses, address operators, pointers and storage classes in C.</p>
+
+<h3>Learning Objectives</h3>
+<ul>
+<li>Understand computer memory and memory addresses.</li>
+<li>Understand the address-of operator (&).</li>
+<li>Understand pointers and dereferencing.</li>
+<li>Learn the four traditional C storage classes.</li>
+<li>Understand static and automatic variable lifetime.</li>
+<li>Apply these concepts to embedded programming.</li>
+</ul>
+</section>
+
+<section>
+<h2>1. What is Memory?</h2>
+<p>Memory is used by a microcontroller to store program instructions and data.</p>
+
+<p>Each memory location has an address. The CPU uses addresses to access stored information.</p>
+
+<pre>
+Memory Address       Stored Value
+-------------------------------
+0x1000               10
+0x1001               25
+0x1002               50
+0x1003               100
+</pre>
+
+<p>The addresses above are illustrative. Actual memory layout depends on the processor and memory architecture.</p>
+
+<h3>Main memory types</h3>
+<ul>
+<li><b>RAM:</b> Temporary working memory.</li>
+<li><b>Flash:</b> Non-volatile program storage.</li>
+<li><b>EEPROM:</b> Non-volatile data storage on supported devices.</li>
+<li><b>Registers:</b> Small, fast storage locations inside the CPU or peripherals.</li>
+</ul>
+</section>
+
+<section>
+<h2>2. Address-of Operator (&amp;)</h2>
+<p>The address-of operator &amp; returns the memory address of a variable.</p>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int temperature = 25;
+
+    printf("Value = %d\n", temperature);
+    printf("Address = %p\n",
+           (void *)&amp;temperature);
+
+    return 0;
+}
+</pre>
+
+<h3>Explanation</h3>
+<ul>
+<li>temperature stores the value 25.</li>
+<li>&amp;temperature obtains its address.</li>
+<li>%p displays a pointer value.</li>
+</ul>
+
+<p>The actual address changes between program executions and systems.</p>
+</section>
+
+<section>
+<h2>3. What is a Pointer?</h2>
+<p>A pointer is a variable that stores the address of another object.</p>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int voltage = 230;
+    int *ptr = &amp;voltage;
+
+    printf("Voltage = %d\n", voltage);
+    printf("Address = %p\n", (void *)ptr);
+    printf("Value = %d\n", *ptr);
+
+    return 0;
+}
+</pre>
+
+<h3>Pointer explanation</h3>
+<ul>
+<li>int *ptr declares a pointer to int.</li>
+<li>&amp;voltage obtains the address of voltage.</li>
+<li>ptr stores that address.</li>
+<li>*ptr accesses the value stored at that address.</li>
+</ul>
+
+<pre>
+voltage = 230
+
+      ptr
+       |
+       v
++----------------+
+| Memory address |
+| Value = 230    |
++----------------+
+</pre>
+</section>
+
+<section>
+<h2>4. Pointer Dereferencing</h2>
+<p>Dereferencing means accessing or modifying an object through its pointer.</p>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int motor_speed = 1000;
+    int *ptr = &amp;motor_speed;
+
+    *ptr = 1500;
+
+    printf("Motor speed = %d RPM\n",
+           motor_speed);
+
+    return 0;
+}
+</pre>
+
+<h3>Expected output</h3>
+<pre>
+Motor speed = 1500 RPM
+</pre>
+
+<p>Writing through a valid pointer changes the original variable.</p>
+</section>
+
+<section>
+<h2>5. What are Storage Classes?</h2>
+<p>Storage-class specifiers affect aspects of an identifier's linkage, storage duration and declaration behavior.</p>
+
+<p>Four traditional C storage-class keywords are:</p>
+
+<ul>
+<li>auto</li>
+<li>register</li>
+<li>static</li>
+<li>extern</li>
+</ul>
+</section>
+
+<section>
+<h2>6. Automatic Storage Class</h2>
+<p>Local variables declared inside a block normally have automatic storage duration.</p>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    auto int count = 10;
+
+    printf("Count = %d\n", count);
+
+    return 0;
+}
+</pre>
+
+<p>The keyword auto is optional for ordinary local variables.</p>
+<p>The variable normally exists while its block is executing.</p>
+</section>
+
+<section>
+<h2>7. Register Storage Class</h2>
+<p>The register keyword historically suggested that a frequently used variable should be kept in a CPU register.</p>
+
+<pre>
+int main(void)
+{
+    register int counter = 0;
+
+    counter++;
+
+    return 0;
+}
+</pre>
+
+<p>Modern compilers choose register allocation automatically. The keyword does not guarantee a CPU register.</p>
+</section>
+
+<section>
+<h2>8. Static Storage Class</h2>
+<p>A static local variable retains its value between function calls.</p>
+
+<pre>
+#include &lt;stdio.h&gt;
+
+void counter(void)
+{
+    static int count = 0;
+
+    count++;
+
+    printf("Count = %d\n", count);
+}
+
+int main(void)
+{
+    counter();
+    counter();
+    counter();
+
+    return 0;
+}
+</pre>
+
+<h3>Expected output</h3>
+<pre>
+Count = 1
+Count = 2
+Count = 3
+</pre>
+
+<p>The variable is initialized once and retains its value throughout the program execution.</p>
+</section>
+
+<section>
+<h2>9. Extern Storage Class</h2>
+<p>The extern keyword declares an object or function defined elsewhere.</p>
+
+<pre>
+/* file1.c */
+int voltage = 230;
+
+/* file2.c */
+extern int voltage;
+</pre>
+
+<p>When these files are linked together, file2.c can refer to the externally defined voltage object.</p>
+</section>
+
+<section>
+<h2>10. Storage Class Comparison</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+<tr>
+<th>Keyword</th>
+<th>Important behavior</th>
+</tr>
+<tr>
+<td>auto</td>
+<td>Automatic local storage duration</td>
+</tr>
+<tr>
+<td>register</td>
+<td>Historical register-use hint</td>
+</tr>
+<tr>
+<td>static</td>
+<td>Static storage duration; local static retains value</td>
+</tr>
+<tr>
+<td>extern</td>
+<td>Refers to an externally linked declaration</td>
+</tr>
+</table>
+</section>
+
+<section>
+<h2>11. Embedded Engineering Application</h2>
+<p>Consider an embedded controller counting motor pulses.</p>
+
+<pre>
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+
+void pulse_counter(void)
+{
+    static uint32_t pulse_count = 0;
+
+    pulse_count++;
+
+    printf("Pulses = %lu\n",
+           (unsigned long)pulse_count);
+}
+
+int main(void)
+{
+    pulse_counter();
+    pulse_counter();
+    pulse_counter();
+
+    return 0;
+}
+</pre>
+
+<h3>Expected output</h3>
+<pre>
+Pulses = 1
+Pulses = 2
+Pulses = 3
+</pre>
+
+<p>A static variable can retain a running count. In an interrupt-driven real system, shared counter access also requires appropriate synchronization and interrupt-safety considerations.</p>
+</section>
+
+<section>
+<h2>12. Practical Exercise in Termux</h2>
+<p>Create a C file:</p>
+<pre>
+nano day3.c
+</pre>
+
+<p>Compile and execute:</p>
+<pre>
+clang day3.c -o day3
+./day3
+</pre>
+
+<p>Experiment by changing the variable values and observing the output.</p>
+</section>
+
+<section>
+<h2>13. Assignment</h2>
+<ol>
+<li>Define a memory address.</li>
+<li>What is a pointer?</li>
+<li>Explain the difference between &amp; and *.</li>
+<li>What is the purpose of static?</li>
+<li>What is the purpose of extern?</li>
+<li>Write a C program using a pointer to modify a variable.</li>
+<li>Write a function using a static counter.</li>
+</ol>
+</section>
+
+<section>
+<h2>14. Assessment</h2>
+
+<p><b>Q1.</b> Which operator obtains the address of a variable?</p>
+<p>A. * &nbsp; B. &amp; &nbsp; C. %</p>
+
+<p><b>Q2.</b> Which variable retains its value between function calls?</p>
+<p>A. Automatic &nbsp; B. Static &nbsp; C. Temporary</p>
+
+<p><b>Q3.</b> What does a pointer store?</p>
+<p>A. An address &nbsp; B. Only a character &nbsp; C. Only a decimal</p>
+
+<p><b>Q4.</b> Which keyword declares an object defined elsewhere?</p>
+<p>A. auto &nbsp; B. register &nbsp; C. extern</p>
+
+<p><b>Answers:</b> Q1-B, Q2-B, Q3-A, Q4-C.</p>
+</section>
+
+<section>
+<h2>15. Day 3 Completion Checklist</h2>
+<ul>
+<li>Understand memory addresses.</li>
+<li>Understand pointers.</li>
+<li>Understand pointer dereferencing.</li>
+<li>Understand storage classes.</li>
+<li>Compile and execute the practical programs.</li>
+<li>Complete the assignment and assessment.</li>
+</ul>
+</section>
+
+<section class="lesson-nav">
+<a href="day-002.html">← Day 2</a>
+<a href="day-004.html">Next: Day 4 →</a>
+</section>
+
+<section>
+<a href="../index.html">Return to Course Home</a>
+</section>
+
+</main>
+
+<footer>
+<p>Embedded Systems Academy © 2027</p>
+<p>Day 3 of 102</p>
+</footer>
+
+</body>
+</html>
