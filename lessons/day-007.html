@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 7 - Floating-Point Data and scanf()</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="container">
+<h1>Day 7: Floating-Point Data and scanf()</h1>
+
+<h2>Learning Objectives</h2>
+<ul>
+<li>Understand float, double and long double.</li>
+<li>Understand scanf() and printf().</li>
+<li>Perform decimal calculations.</li>
+<li>Apply floating-point calculations to electrical measurements.</li>
+</ul>
+
+<h2>Floating-Point Types</h2>
+<p>Floating-point types represent decimal values. Common types include float, double and long double.</p>
+
+<h2>Practical: Electrical Power Calculation</h2>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    float voltage;
+    float current;
+    float power;
+
+    printf("Enter voltage: ");
+    if (scanf("%f", &amp;voltage) != 1) return 1;
+
+    printf("Enter current: ");
+    if (scanf("%f", &amp;current) != 1) return 1;
+
+    power = voltage * current;
+    printf("Power = %.2f W\n", power);
+
+    return 0;
+}</code></pre>
+
+<h2>Temperature Conversion</h2>
+<pre><code>fahrenheit = (9.0f / 5.0f) * celsius + 32.0f;</code></pre>
+
+<h2>Common Format Specifiers</h2>
+<ul>
+<li>%d: integer</li>
+<li>%f: float input</li>
+<li>%lf: double input in scanf()</li>
+<li>%c: character</li>
+</ul>
+
+<h2>Assignment</h2>
+<ol>
+<li>Explain float and double.</li>
+<li>Explain the purpose of &amp; in scanf().</li>
+<li>Calculate electrical power using decimal inputs.</li>
+<li>Convert Celsius to Fahrenheit.</li>
+<li>Calculate resistance using R = V/I.</li>
+</ol>
+
+<nav>
+<a href="day-006.html">Previous Lesson</a> |
+<a href="../index.html">Home</a> |
+<a href="day-008.html">Next Lesson</a>
+</nav>
+</main>
+</body>
+</html>
