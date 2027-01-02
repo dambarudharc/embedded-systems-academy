@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 5 - Understanding Microcontroller Programming</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.lesson-content{max-width:850px;margin:auto;padding:18px}
+.lesson-content section{background:white;padding:20px;margin:18px 0;border-radius:12px}
+.lesson-content h2{color:#12345a}
+.lesson-content pre{background:#17243a;color:#e5f2ff;padding:15px;border-radius:8px;overflow-x:auto}
+.lesson-content li{margin-bottom:9px}
+.lesson-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lesson-nav a{background:#12345a;color:white;padding:12px;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+<h1>Embedded Systems Academy</h1>
+<p>Module 1: Embedded C Programming</p>
+<span>DAY 05 OF 30</span>
+</header>
+
+<main class="lesson-content">
+
+<section>
+<h2>Day 5: Understanding Microcontroller Programming</h2>
+<p><b>Today's topic:</b> Microcontroller architecture, program execution, registers, GPIO and firmware development.</p>
+<h3>Learning Objectives</h3>
+<ul>
+<li>Understand what a microcontroller is.</li>
+<li>Identify the main microcontroller components.</li>
+<li>Understand how firmware executes.</li>
+<li>Understand GPIO input and output.</li>
+<li>Learn the basic process of programming a microcontroller.</li>
+</ul>
+</section>
+
+<section>
+<h2>1. What is a Microcontroller?</h2>
+<p>A microcontroller (MCU) is an integrated circuit containing a processor, memory and peripheral interfaces designed to control electronic systems.</p>
+<p>Unlike a general-purpose computer, it is commonly used for dedicated control tasks.</p>
+<h3>Examples</h3>
+<ul>
+<li>ATmega328P – Arduino Uno R3.</li>
+<li>ESP32 – Wi-Fi and Bluetooth embedded applications.</li>
+<li>STM32 – ARM Cortex-M microcontroller family.</li>
+<li>PIC – Microchip microcontroller family.</li>
+</ul>
+</section>
+
+<section>
+<h2>2. Microcontroller Architecture</h2>
+<pre>
+       +----------------------+
+       |    MICROCONTROLLER   |
+       |                      |
+       |  +----------------+  |
+       |  |      CPU       |  |
+       |  +----------------+  |
+       |          |           |
+       |  +----------------+  |
+       |  | Flash Memory   |  |
+       |  +----------------+  |
+       |  +----------------+  |
+       |  | RAM            |  |
+       |  +----------------+  |
+       |  | GPIO           |  |
+       |  | Timers         |  |
+       |  | ADC            |  |
+       |  | UART/SPI/I2C   |  |
+       |  +----------------+  |
+       +----------------------+
+</pre>
+<h3>Component functions</h3>
+<ul>
+<li><b>CPU:</b> Executes program instructions.</li>
+<li><b>Flash:</b> Stores firmware.</li>
+<li><b>RAM:</b> Stores temporary data.</li>
+<li><b>GPIO:</b> Connects digital input and output devices.</li>
+<li><b>Timer:</b> Provides timing and counting functions.</li>
+<li><b>ADC:</b> Converts analog voltage into a digital value.</li>
+<li><b>Communication peripherals:</b> Transfer data between devices.</li>
+</ul>
+</section>
+
+<section>
+<h2>3. What is Firmware?</h2>
+<p>Firmware is software designed to run on a hardware device. It controls the microcontroller's peripherals and implements the required application.</p>
+<p>Example: An LED blinking program stored in the microcontroller's Flash memory is firmware.</p>
+</section>
+
+<section>
+<h2>4. How Does a Microcontroller Execute a Program?</h2>
+<pre>
+Power ON / Reset
+       |
+       v
+Reset Vector
+       |
+       v
+Startup Code
+       |
+       v
+Initialize Hardware
+       |
+       v
+Execute main()
+       |
+       v
+Application Loop
+       |
+       +---- Read Inputs
+       |
+       +---- Process Data
+       |
+       +---- Control Outputs
+       |
+       +---- Repeat
+</pre>
+<p>The exact startup sequence depends on the microcontroller architecture and firmware framework.</p>
+</section>
+
+<section>
+<h2>5. What is GPIO?</h2>
+<p>GPIO means General Purpose Input/Output. These pins can be configured as digital inputs or outputs.</p>
+<h3>GPIO as input</h3>
+<p>A push button can provide a digital input signal.</p>
+<h3>GPIO as output</h3>
+<p>A microcontroller can control an LED through an output pin.</p>
+<pre>
+Push Button
+     |
+     v
+GPIO INPUT
+     |
+     v
+Microcontroller
+     |
+     v
+GPIO OUTPUT
+     |
+     v
+LED
+</pre>
+<p>External resistors and suitable voltage levels may be required. Never exceed the board's GPIO voltage or current limits.</p>
+</section>
+
+<section>
+<h2>6. Understanding Registers</h2>
+<p>A register is a small storage location used by the processor or a hardware peripheral.</p>
+<p>Peripheral registers configure hardware functions such as GPIO direction, output state and communication settings.</p>
+<p>Example of a conceptual register operation:</p>
+<pre>
+GPIO_DIRECTION = 0x01;
+GPIO_OUTPUT = 0x01;
+</pre>
+<p>These are illustrative names, not portable C register definitions. Actual register names and bit meanings depend on the microcontroller.</p>
+</section>
+
+<section>
+<h2>7. Microcontroller Programming Process</h2>
+<pre>
+Write Embedded C Program
+          |
+          v
+Compile Source Code
+          |
+          v
+Link Program
+          |
+          v
+Generate Firmware
+          |
+          v
+Upload Firmware
+          |
+          v
+Microcontroller Executes
+          |
+          v
+Test and Debug
+</pre>
+<h3>Required tools</h3>
+<ul>
+<li>Computer or Android development environment.</li>
+<li>Compiler and linker.</li>
+<li>Microcontroller board.</li>
+<li>USB or suitable programming interface.</li>
+<li>Debugging or serial-monitor tools.</li>
+</ul>
+</section>
+
+<section>
+<h2>8. Practical: Identify Your Arduino Uno R3</h2>
+<p>For your first hardware exercise, identify these parts on your Arduino Uno R3:</p>
+<ul>
+<li>ATmega328P microcontroller.</li>
+<li>Digital pins 0–13.</li>
+<li>Analog inputs A0–A5.</li>
+<li>USB connector.</li>
+<li>Reset button.</li>
+<li>Power input and voltage regulator.</li>
+<li>Built-in LED connected to digital pin 13 on the classic Uno R3.</li>
+</ul>
+<p>Exercise: Locate each component and record its function in your notebook.</p>
+</section>
+
+<section>
+<h2>9. Practical: First Microcontroller LED Program</h2>
+<p>This example uses the Arduino framework and is intended for an Arduino Uno R3.</p>
+<pre>
+void setup()
+{
+    pinMode(13, OUTPUT);
+}
+
+void loop()
+{
+    digitalWrite(13, HIGH);
+    delay(1000);
+
+    digitalWrite(13, LOW);
+    delay(1000);
+}
+</pre>
+<h3>Explanation</h3>
+<ul>
+<li>setup() executes once after startup or reset.</li>
+<li>pinMode() configures pin 13 as an output.</li>
+<li>loop() repeats continuously.</li>
+<li>digitalWrite(HIGH) sets the output HIGH.</li>
+<li>digitalWrite(LOW) sets the output LOW.</li>
+<li>delay(1000) waits approximately one second.</li>
+</ul>
+<p>Expected result: The onboard LED blinks approximately once per second ON and once per second OFF.</p>
+</section>
+
+<section>
+<h2>10. Embedded Engineering Application</h2>
+<p>Consider a simple industrial tank-level controller.</p>
+<pre>
+Level Sensor
+     |
+     v
+Microcontroller
+     |
+     v
+Control Logic
+     |
+     v
+Relay Driver
+     |
+     v
+Pump Contactor
+</pre>
+<p>The controller reads the level signal, evaluates the control conditions and commands the pump output. Actual industrial equipment requires appropriate electrical protection, fail-safe design and independent safety interlocks.</p>
+</section>
+
+<section>
+<h2>11. Assignment</h2>
+<ol>
+<li>Define a microcontroller.</li>
+<li>Explain the difference between RAM and Flash.</li>
+<li>What is firmware?</li>
+<li>Explain GPIO input and output.</li>
+<li>What is a peripheral register?</li>
+<li>Explain the microcontroller programming process.</li>
+<li>Write an Arduino program to blink an LED.</li>
+</ol>
+</section>
+
+<section>
+<h2>12. Assessment</h2>
+<p><b>Q1.</b> Which component executes instructions?</p>
+<p>A. CPU &nbsp; B. LED &nbsp; C. Switch</p>
+<p><b>Q2.</b> Which memory normally stores firmware?</p>
+<p>A. RAM &nbsp; B. Flash &nbsp; C. Cache only</p>
+<p><b>Q3.</b> What does GPIO stand for?</p>
+<p>A. General Purpose Input/Output</p>
+<p>B. General Program Internal Output</p>
+<p><b>Q4.</b> Which Arduino function configures a pin direction?</p>
+<p>A. digitalWrite() &nbsp; B. pinMode() &nbsp; C. delay()</p>
+<p><b>Answers:</b> Q1-A, Q2-B, Q3-A, Q4-B.</p>
+</section>
+
+<section>
+<h2>13. Day 5 Completion Checklist</h2>
+<ul>
+<li>Understand microcontroller architecture.</li>
+<li>Understand firmware execution.</li>
+<li>Understand GPIO and registers.</li>
+<li>Identify Arduino Uno R3 components.</li>
+<li>Study the LED blinking program.</li>
+<li>Complete assignment and assessment.</li>
+</ul>
+</section>
+
+<section class="lesson-nav">
+<a href="day-004.html">← Day 4</a>
+<a href="../index.html">Course Home</a>
+<a href="day-006.html">Day 6 →</a>
+</section>
+
+</main>
+<footer>
+<p>Embedded Systems Academy © 2027</p>
+<p>Day 5 of 102</p>
+</footer>
+</body>
+</html>
