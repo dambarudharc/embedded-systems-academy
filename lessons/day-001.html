@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 - Introduction to Embedded Systems</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.lesson-content {
+  max-width: 850px;
+  margin: auto;
+  padding: 18px;
+}
+.lesson-content section {
+  margin: 18px 0;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+}
+.lesson-content h2 { color: #12345a; }
+.lesson-content pre {
+  background: #17243a;
+  color: #e5f2ff;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.lesson-content li { margin-bottom: 9px; }
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lesson-nav a {
+  background: #12345a;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Embedded Systems Academy</h1>
+<p>Module 1: Embedded C Programming</p>
+<span>DAY 01 OF 30</span>
+</header>
+
+<main class="lesson-content">
+
+<section>
+<h2>Day 1: Introduction to Embedded Systems</h2>
+<p><b>Today's topic:</b> Introduction, IDE installation and setting the tone for the 30-day challenge.</p>
+<h3>Learning Objectives</h3>
+<ul>
+<li>Understand what an embedded system is.</li>
+<li>Identify the main components of an embedded system.</li>
+<li>Understand the role of Embedded C.</li>
+<li>Understand the microcontroller development process.</li>
+<li>Prepare your programming environment.</li>
+</ul>
+</section>
+
+<section>
+<h2>1. What is an Embedded System?</h2>
+<p>An embedded system is a combination of hardware and software designed to perform a specific function inside a larger electronic or electrical product.</p>
+<p>Unlike a general-purpose computer, an embedded system is normally designed for a particular application.</p>
+<h3>Real-world examples</h3>
+<ul>
+<li>Washing machine controller</li>
+<li>Automotive engine control unit (ECU)</li>
+<li>Industrial PLC controller</li>
+<li>Digital energy meter</li>
+<li>Smart home automation controller</li>
+<li>Medical monitoring equipment</li>
+</ul>
+</section>
+
+<section>
+<h2>2. Basic Embedded System Architecture</h2>
+<pre>
+       INPUT DEVICES
+            |
+            v
+ +----------------------+
+ |    MICROCONTROLLER   |
+ |                      |
+ |   CPU                |
+ |   RAM                |
+ |   Flash Memory       |
+ |   GPIO               |
+ |   Timers             |
+ |   Communication      |
+ +----------------------+
+            |
+            v
+       OUTPUT DEVICES
+</pre>
+<p><b>Input:</b> Sensors, switches, buttons.</p>
+<p><b>Controller:</b> Processes the input according to the program.</p>
+<p><b>Output:</b> LEDs, relays, displays, motors.</p>
+</section>
+
+<section>
+<h2>3. Main Components</h2>
+<ul>
+<li><b>Microcontroller:</b> Executes the program and controls peripherals.</li>
+<li><b>CPU:</b> Performs instructions and calculations.</li>
+<li><b>RAM:</b> Stores temporary runtime data.</li>
+<li><b>Flash:</b> Stores program code and persistent data.</li>
+<li><b>GPIO:</b> Provides digital input and output connections.</li>
+<li><b>Timers:</b> Measure intervals and generate timing events.</li>
+<li><b>ADC:</b> Converts analog signals into digital values.</li>
+<li><b>UART, SPI and I2C:</b> Communication interfaces.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. What is Embedded C?</h2>
+<p>Embedded C is the use of the C programming language to develop software for embedded hardware. It provides access to microcontroller peripherals and hardware resources.</p>
+<p>For example, a microcontroller can be programmed to switch an LED ON and OFF.</p>
+<pre>
+#include &lt;stdint.h&gt;
+
+int main(void)
+{
+    uint8_t led = 1;
+
+    while (1)
+    {
+        // LED control logic
+    }
+
+    return 0;
+}
+</pre>
+<p>This is an introductory C example, not a complete hardware LED program. Actual GPIO configuration depends on the microcontroller.</p>
+</section>
+
+<section>
+<h2>5. IDE Installation and Setup</h2>
+<p>An IDE (Integrated Development Environment) provides tools to write, compile, debug and upload programs.</p>
+<h3>Common development tools</h3>
+<ul>
+<li>Arduino IDE – Arduino and supported microcontroller boards.</li>
+<li>STM32CubeIDE – STM32 microcontrollers.</li>
+<li>Keil MDK – Supported ARM microcontrollers.</li>
+<li>PlatformIO – Embedded development platform.</li>
+</ul>
+<h3>Android development preparation</h3>
+<p>For this mobile-based learning project, use:</p>
+<ul>
+<li>Termux – command-line tools and C compiler.</li>
+<li>Acode – editing HTML, CSS and JavaScript.</li>
+<li>ArduinoDroid – Arduino programming where supported.</li>
+</ul>
+<p>Note: A normal GCC compiler in Termux can teach standard C, but it does not automatically compile firmware for every microcontroller.</p>
+</section>
+
+<section>
+<h2>6. Embedded Software Development Process</h2>
+<pre>
+Write Source Code
+       |
+       v
+Compile Program
+       |
+       v
+Generate Firmware
+       |
+       v
+Upload to Controller
+       |
+       v
+Test Hardware
+       |
+       v
+Debug and Improve
+</pre>
+</section>
+
+<section>
+<h2>7. Practical Exercise</h2>
+<p><b>Exercise 1:</b> Identify an embedded system in your home.</p>
+<ol>
+<li>Select a digital energy meter or washing machine.</li>
+<li>Identify its inputs.</li>
+<li>Identify its outputs.</li>
+<li>Explain what the controller does.</li>
+</ol>
+<p><b>Exercise 2:</b> Open Termux and check your C compiler:</p>
+<pre>
+pkg install clang -y
+clang --version
+</pre>
+</section>
+
+<section>
+<h2>8. Assignment</h2>
+<ol>
+<li>Define an embedded system.</li>
+<li>Explain the difference between a microcontroller and a microprocessor.</li>
+<li>What is the function of RAM?</li>
+<li>What is the function of Flash memory?</li>
+<li>Why is Embedded C used?</li>
+</ol>
+</section>
+
+<section>
+<h2>9. Assessment Questions</h2>
+<p><b>Q1.</b> Which component executes program instructions?</p>
+<p>A. RAM &nbsp; B. CPU &nbsp; C. LED &nbsp; D. Switch</p>
+<p><b>Q2.</b> Which memory normally stores firmware?</p>
+<p>A. Flash &nbsp; B. RAM &nbsp; C. Cache only &nbsp; D. Register</p>
+<p><b>Q3.</b> What does GPIO mean?</p>
+<p>A. General Purpose Input/Output</p>
+<p>B. General Program Internal Operation</p>
+<p>C. Global Peripheral Input Option</p>
+<p><b>Answers:</b> Q1-B, Q2-A, Q3-A.</p>
+</section>
+
+<section>
+<h2>10. Day 1 Completion Checklist</h2>
+<ul>
+<li>Understand embedded systems.</li>
+<li>Understand basic controller architecture.</li>
+<li>Understand Embedded C.</li>
+<li>Prepare the development environment.</li>
+<li>Complete the assignment.</li>
+</ul>
+</section>
+
+<section class="lesson-nav">
+<a href="../index.html">Course Home</a>
+<a href="day-002.html">Next: Day 2 →</a>
+</section>
+
+</main>
+
+<footer>
+<p>Embedded Systems Academy © 2027</p>
+<p>Day 1 of 102</p>
+</footer>
+
+</body>
+</html>
